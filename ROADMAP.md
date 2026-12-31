@@ -47,8 +47,8 @@
 ## Remaining / Pending
 
 ### A. Visual Alignment (PDF Reference)
-- [ ] **Phase 4 — Policy-Gated Screens (`01, 03, 19, 22, 25, 29`):** Currently read-only shell cards inside `Pengaturan Sistem` (Tax, Backup & Restore, RBAC Matrix, Loyalty, Costing & Valuation, Promotions/Campaign)
-- [ ] **Phase 5 — Future Scope Blueprints (`05, 09, 10, 14, 31`):** Currently blueprint cards inside `Pengaturan Sistem` (Multi-Branch, Hardware/Peripherals, Inter-Branch Transfer, System Health, HR/Workforce)
+- [x] **Phase 4 — Policy-Gated Screens (`01, 03, 19, 22, 25, 29`):** Interactive read-only preview drawers inside `Pengaturan Sistem` (Tax, Backup & Restore, RBAC Matrix, Loyalty, Costing & Valuation, Promotions/Campaign) — formulas/policies remain pending Owner
+- [x] **Phase 5 — Future Scope Blueprints (`05, 09, 10, 14, 31`):** Interactive read-only preview drawers inside `Pengaturan Sistem` (Multi-Branch, Hardware/Peripherals, Inter-Branch Transfer, System Health, HR/Workforce) — remains Out of MVP
 - [x] Added Cash Flow Donut chart to **Keuangan & Kas** (`#tab-finance`)
 
 ### B. Owner Business Decisions (`PENDING / DEFERRED`)

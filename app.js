@@ -3509,7 +3509,31 @@
     closeAllOverlays
   };
 
-    // Strict initialization order: loadState() -> applyRolePermissions() -> renderAll()
+    // Phase 4 & 5 Interactive Read-Only Preview Drawers (Visuals 01,03,19,22,25,29 & 05,09,10,14,31)
+  const SHELL_PREVIEWS = {
+    "01": { title: "01 — Tax Management", status: "TAX-01: Pending Owner", rows: [["Pajak Keluaran", "Placeholder"], ["Pajak Terutang", "Placeholder"], ["DPP", "Pending"], ["Tarif PPN 11%", "Belum dikunci"]], steps: [["Konfigurasi Aturan Pajak", "draft"], ["Validasi Transaksi", ""], ["Rekonsiliasi & Selisih", ""], ["Ekspor Laporan Pajak", ""]], note: "Aturan pajak, snapshot tarif, dan pembulatan wajib disetujui Owner sebelum aktif." },
+    "03": { title: "03 — Backup & Restore Center", status: "DEC-05: Proposed", rows: [["Mode Saat Ini", "Ekspor/Impor JSON Manual"], ["Backup Otomatis", "Pending DEC-05"], ["Storage Target", "Supabase / Cloud"], ["Status", "Read-Only Preview"]], steps: [["Buat Backup", "done"], ["Verifikasi Integritas", ""], ["Pratinjau Pemulihan", ""], ["Konfirmasi Restore", ""]], note: "Saat offline, gunakan tombol Ekspor/Impor JSON di Pengaturan Sistem." },
+    "19": { title: "19 — Visual RBAC Matrix Grid", status: "UI Simulation Only", rows: [["OWNER", "Akses Penuh (Simulasi)"], ["ADMIN", "Stok, Pembelian, Laporan"], ["CASHIER", "POS & Reservasi"], ["Backend Auth / RLS", "CP-04 Locked"]], steps: [["Pilih Peran", "done"], ["Filter Menu Sidebar", "done"], ["Validasi Server RLS", ""]], note: "Pembatasan peran UI bukan pengganti autentikasi server & PostgreSQL RLS." },
+    "22": { title: "22 — Loyalty & Membership", status: "LOY-01: Planned", rows: [["Tier Member", "Belum aktif"], ["Aturan Earn Poin", "Pending Owner"], ["Aturan Redeem", "Pending Owner"], ["Kedaluwarsa Poin", "Pending Owner"]], steps: [["Daftar Member", "done"], ["Kumpulkan Poin", ""], ["Tukar Reward", ""]], note: "Data pelanggan dasar sudah aktif di menu Pelanggan (CRM)." },
+    "25": { title: "25 — Cost & Inventory Valuation", status: "DEC-04: Deferred", rows: [["Metode Costing", "Belum dikunci (DEC-04)"], ["HPP / MWA", "Pending Owner"], ["Valuasi Stok", "Pending Owner"], ["Margin Laba", "Pending Owner"]], steps: [["Penerimaan RCV", "done"], ["Catat Harga Modal", "done"], ["Kunci Rumus MWA", ""]], note: "Rumus Harga Pokok Rata-rata sengaja belum dikunci sampai keputusan Owner." },
+    "29": { title: "29 — Promotion & Campaign", status: "PRM-01: Planned", rows: [["Voucher / Kupon", "Planned"], ["Promo Bundle", "Dasar aktif (SKU Paket)"], ["Kuota & Stacking", "Pending Owner"], ["Jadwal Otomatis", "Planned"]], steps: [["Buat Kampanye", ""], ["Atur Kuota & Syarat", ""], ["Evaluasi Dampak", ""]], note: "Diskon manual nominal/persen sudah tersedia di Kasir (POS)." },
+    "05": { title: "05 — Multi-Branch Management", status: "Future Scope", rows: [["Cabang Aktif", "1 (Toko Utama Mock)"], ["Multi-Cabang", "Out of MVP"], ["Sinkronisasi Cabang", "Future"], ["Perbandingan Cabang", "Future"]], steps: [["Single Store MVP", "done"], ["Skema Multi-Tenant", ""], ["Ekspansi Cabang", ""]], note: "Arsitektur database sudah disiapkan tenant-aware untuk ekspansi nanti." },
+    "09": { title: "09 — Hardware & Peripherals", status: "Future Scope", rows: [["Barcode Scanner", "Keyboard Wedge (F2)"], ["Printer Struk", "window.print() HTML"], ["Cash Drawer", "Future"], ["Timbangan Digital", "Future"]], steps: [["Browser Print", "done"], ["USB/BT Printer", ""], ["Diagnostik Perangkat", ""]], note: "Saat ini scanner USB mode keyboard & cetak struk browser sudah bisa dipakai." },
+    "10": { title: "10 — Inter-Branch Transfer", status: "Future Scope", rows: [["Mutasi Internal Area", "Aktif (Inventory)"], ["Transfer Antar Cabang", "Out of MVP"], ["In-Transit Stock", "Future"], ["Discrepancy Flow", "Future"]], steps: [["Pindah Area Lokal", "done"], ["Surat Jalan Cabang", ""], ["Terima & Verifikasi", ""]], note: "Pemindahan antar area lokal (Gudang/Rak Kasir/Kustom) sudah aktif." },
+    "14": { title: "14 — System Health Monitor", status: "DEC-06: Proposed", rows: [["App Mode", "Offline / Zero Network"], ["Storage Status", storageStatus], ["Database Server", "Belum Terhubung"], ["Alerting", "Pending DEC-06"]], steps: [["Guard LocalStorage", "done"], ["Koneksi Supabase", ""], ["Monitoring Uptime", ""]], note: "Pemantauan server/API produksi baru aktif setelah CP-04 dibuka." },
+    "31": { title: "31 — Employee & Workforce HR", status: "Future Scope", rows: [["Role Simulasi", "3 Peran (Owner/Admin/Cashier)"], ["Jadwal Shift", "Future"], ["Absensi Staf", "Future"], ["Penggajian", "Future"]], steps: [["Rekap Shift Kasir", "done"], ["Manajemen Jadwal", ""], ["Payroll Integration", ""]], note: "Tutup shift kasir dasar sudah tersedia di ruang Kasir (POS)." }
+  };
+  document.querySelectorAll("[data-shell-preview]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const cfg = SHELL_PREVIEWS[btn.dataset.shellPreview];
+      if (!cfg) return;
+      const rows = cfg.rows.map(([l, v]) => ({ label: l, value: v }));
+      const steps = cfg.steps.map(([tLbl, st]) => ({ state: st, title: tLbl, desc: st === "done" ? "Tersedia di prototipe lokal" : "Menunggu tahap / keputusan Owner" }));
+      openContextDrawer(cfg.title, `<div style="margin-bottom:8px;"><span class="maturity-pill maturity-pending">${escapeHtml(cfg.status)}</span></div>${renderSummaryBox(rows)}${renderTimeline(steps)}<div class="sim-security-note">${escapeHtml(cfg.note)}</div>`);
+    });
+  });
+
+  // Strict initialization order: loadState() -> applyRolePermissions() -> renderAll()
   applyRolePermissions();
   syncCategoryAndUnitSelects();
   renderAll();

@@ -1320,6 +1320,18 @@ body.pos-popup-mode .pos-cat-panel { top: 64px; }
 .shell-card.future { opacity: 0.84; background: var(--bg-slate); }
 .shell-card strong { font-size: 12.8px; color: var(--text); }
 .shell-card p { margin: 0; font-size: 11.4px; color: var(--muted); line-height: 1.4; }
+.shell-clickable {
+  text-align: left;
+  font-family: var(--font-sans);
+  cursor: pointer;
+  width: 100%;
+  transition: border-color 0.14s ease, box-shadow 0.14s ease, transform 0.12s ease;
+}
+.shell-clickable:hover {
+  border-color: var(--accent);
+  box-shadow: var(--shadow-1);
+  transform: translateY(-1px);
+}
 .card-focus-pulse {
   border-color: var(--accent) !important;
   box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.22), var(--shadow-2) !important;
