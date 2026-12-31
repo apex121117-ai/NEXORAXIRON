@@ -1,0 +1,23 @@
+# Old archived drafts & handover ZIPs (keep local, do not bloat repository)
+_ARCHIVE_OLD_DRAFTS/
+*.zip
+
+# Large draft design reference (optional: uncomment below to exclude 9 MB PDF)
+NEXORA_UI_UX_DESIGN_MASTER_DOCUMENT_32_VISUAL_v1.1_DRAFT.pdf
+
+# Secrets & environment variables
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Local OS / editor / temporary artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+node_modules/
+chrome_tmp_*/
+.vscode/
+.idea/

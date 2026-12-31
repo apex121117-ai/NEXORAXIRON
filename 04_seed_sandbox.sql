@@ -1,0 +1,76 @@
+-- ============================================================================
+-- NEXORA by AXIRON — G3.2 Sandbox Seed Data (Isolated Tenant A & Tenant B)
+-- File: 04_seed_sandbox.sql
+-- Run Order: 4 of 5 in Supabase Dashboard -> SQL Editor
+-- NOTE: Safe synthetic sandbox data ONLY. Zero real secrets or real customers.
+-- ============================================================================
+
+INSERT INTO public.tenants (id, code, name, default_currency, status) VALUES
+  ('11111111-1111-1111-1111-111111111111', 'TEN-A', 'NEXORA Sandbox Store A', 'IDR', 'ACTIVE'),
+  ('22222222-2222-2222-2222-222222222222', 'TEN-B', 'NEXORA Sandbox Store B (Isolation Test)', 'IDR', 'ACTIVE')
+ON CONFLICT (id) DO NOTHING;
+
+INSERT INTO public.stores (id, tenant_id, code, name) VALUES
+  ('11111111-1111-1111-1111-000000000001', '11111111-1111-1111-1111-111111111111', 'STR-A1', 'Store A Main'),
+  ('22222222-2222-2222-2222-000000000001', '22222222-2222-2222-2222-222222222222', 'STR-B1', 'Store B Main')
+ON CONFLICT (id) DO NOTHING;
+
+INSERT INTO public.uoms (id, tenant_id, code, name, decimal_scale) VALUES
+  ('11111111-1111-1111-0001-000000000001', '11111111-1111-1111-1111-111111111111', 'PCS', 'Pieces', 0),
+  ('22222222-2222-2222-0001-000000000001', '22222222-2222-2222-2222-222222222222', 'PCS', 'Pieces', 0)
+ON CONFLICT (id) DO NOTHING;
+
+INSERT INTO public.products (id, tenant_id, name, product_type, base_uom_id) VALUES
+  ('11111111-1111-1111-0002-000000000001', '11111111-1111-1111-1111-111111111111', 'Sample Retail Item Alpha', 'STANDARD', '11111111-1111-1111-0001-000000000001'),
+  ('22222222-2222-2222-0002-000000000001', '22222222-2222-2222-2222-222222222222', 'Secret Tenant B Item', 'STANDARD', '22222222-2222-2222-0001-000000000001')
+ON CONFLICT (id) DO NOTHING;
+
+INSERT INTO public.product_variants (id, tenant_id, product_id, sku, name, uom_id, unit_price) VALUES
+  ('11111111-1111-1111-0003-000000000001', '11111111-1111-1111-1111-111111111111', '11111111-1111-1111-0002-000000000001', 'SKU-A-001', 'Alpha Standard', '11111111-1111-1111-0001-000000000001', 25000.00),
+  ('11111111-1111-1111-0003-000000000002', '11111111-1111-1111-1111-111111111111', '11111111-1111-1111-0002-000000000001', 'SKU-A-002', 'Alpha Pack', '11111111-1111-1111-0001-000000000001', 45000.00),
+  ('22222222-2222-2222-0003-000000000001', '22222222-2222-2222-2222-222222222222', '22222222-2222-2222-0002-000000000001', 'SKU-B-001', 'Tenant B Only', '22222222-2222-2222-0001-000000000001', 99000.00)
+ON CONFLICT (id) DO NOTHING;
+
+INSERT INTO public.product_barcodes (tenant_id, variant_id, barcode, format, is_primary, is_active) VALUES
+  ('11111111-1111-1111-1111-111111111111', '11111111-1111-1111-0003-000000000001', '8990000000011', 'CODE128', TRUE, TRUE),
+  ('11111111-1111-1111-1111-111111111111', '11111111-1111-1111-0003-000000000002', '8990000000028', 'CODE128', TRUE, TRUE)
+ON CONFLICT DO NOTHING;
+
+-- Sellable + Quarantine locations for Tenant A; Sellable for Tenant B
+INSERT INTO public.locations (id, tenant_id, store_id, code, name, location_type, is_sellable, is_quarantine) VALUES
+  ('11111111-1111-1111-0004-000000000001', '11111111-1111-1111-1111-111111111111', '11111111-1111-1111-1111-000000000001', 'POS-A1', 'Sales Floor Shelf A1', 'POS', TRUE, FALSE),
+  ('11111111-1111-1111-0004-000000000002', '11111111-1111-1111-1111-111111111111', '11111111-1111-1111-1111-000000000001', 'QRN-A1', 'Quarantine Area A1', 'QUARANTINE', FALSE, TRUE),
+  ('22222222-2222-2222-0004-000000000001', '22222222-2222-2222-2222-222222222222', '22222222-2222-2222-2222-000000000001', 'POS-B1', 'Store B Floor', 'POS', TRUE, FALSE)
+ON CONFLICT (id) DO NOTHING;
+
+INSERT INTO public.stock_balances (tenant_id, store_id, location_id, variant_id, physical_qty, reserved_qty) VALUES
+  ('11111111-1111-1111-1111-111111111111', '11111111-1111-1111-1111-000000000001', '11111111-1111-1111-0004-000000000001', '11111111-1111-1111-0003-000000000001', 10, 0),
+  ('11111111-1111-1111-1111-111111111111', '11111111-1111-1111-1111-000000000001', '11111111-1111-1111-0004-000000000001', '11111111-1111-1111-0003-000000000002', 5, 0),
+  ('11111111-1111-1111-1111-111111111111', '11111111-1111-1111-1111-000000000001', '11111111-1111-1111-0004-000000000002', '11111111-1111-1111-0003-000000000001', 3, 0),
+  ('22222222-2222-2222-2222-222222222222', '22222222-2222-2222-2222-000000000001', '22222222-2222-2222-0004-000000000001', '22222222-2222-2222-0003-000000000001', 7, 0)
+ON CONFLICT DO NOTHING;
+
+-- Metadata ONLY for webhook config (set secret value in Edge Function Secrets!)
+INSERT INTO public.provider_webhook_configs (provider, key_id, secret_env_name, status) VALUES
+  ('mockpay', 'k1', 'NEXORA_PAY_WEBHOOK_SECRET_K1', 'ACTIVE')
+ON CONFLICT (provider, key_id) DO NOTHING;
+
+-- ============================================================================
+-- AFTER creating a user in Supabase Dashboard -> Authentication -> Users,
+-- replace <AUTH_USER_UUID> and <USER_EMAIL> below and run it to link to Tenant A:
+--
+-- INSERT INTO public.users (id, auth_provider_sub, email, full_name)
+-- VALUES ('<AUTH_USER_UUID>', '<AUTH_USER_UUID>', '<USER_EMAIL>', 'Sandbox Owner');
+--
+-- INSERT INTO public.memberships (id, tenant_id, user_id, is_owner, status)
+-- VALUES ('11111111-1111-1111-9999-000000000001', '11111111-1111-1111-1111-111111111111', '<AUTH_USER_UUID>', TRUE, 'ACTIVE');
+--
+-- INSERT INTO public.store_access (tenant_id, membership_id, store_id, status)
+-- VALUES ('11111111-1111-1111-1111-111111111111', '11111111-1111-1111-9999-000000000001', '11111111-1111-1111-1111-000000000001', 'ACTIVE');
+--
+-- INSERT INTO public.stock_ledger (tenant_id, store_id, location_id, variant_id, movement_type, qty_delta, source_type, source_id, reason, actor_user_id)
+-- VALUES
+--   ('11111111-1111-1111-1111-111111111111', '11111111-1111-1111-1111-000000000001', '11111111-1111-1111-0004-000000000001', '11111111-1111-1111-0003-000000000001', 'OPENING_SEED', 10, 'SEED', gen_random_uuid(), 'Sandbox seed', '<AUTH_USER_UUID>'),
+--   ('11111111-1111-1111-1111-111111111111', '11111111-1111-1111-1111-000000000001', '11111111-1111-1111-0004-000000000001', '11111111-1111-1111-0003-000000000002', 'OPENING_SEED', 5, 'SEED', gen_random_uuid(), 'Sandbox seed', '<AUTH_USER_UUID>'),
+--   ('11111111-1111-1111-1111-111111111111', '11111111-1111-1111-1111-000000000001', '11111111-1111-1111-0004-000000000002', '11111111-1111-1111-0003-000000000001', 'OPENING_SEED', 3, 'SEED', gen_random_uuid(), 'Sandbox quarantine seed', '<AUTH_USER_UUID>');
+-- ============================================================================

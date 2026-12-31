@@ -1,0 +1,1556 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NEXORA by AXIRON — Manajemen &amp; Kasir Toko</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
+  <div class="layout">
+    <aside class="sidebar" id="appSidebar" aria-label="Main navigation">
+      <div class="brand">
+        <div class="brand-mark">N</div>
+        <div>
+          <h1>NEXORA</h1>
+          <span data-i18n="brandSub">by AXIRON • Sistem Toko</span>
+        </div>
+      </div>
+
+      <div class="ws-pill-label" id="wsSideLabel" data-i18n="wsMgmtTitle">Ruang Manajemen</div>
+
+      <!-- Management Navigation (PDF Accordion Dropdown Sidebar) -->
+      <nav id="navMgmt" class="nav-accordion">
+        <button type="button" class="nav-btn active" data-tab="dashboard">
+          <span class="nav-item-lead"><svg class="nav-ico" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg><span data-i18n="navDashboard">Ringkasan Toko</span></span>
+        </button>
+
+        <button type="button" class="nav-btn nav-pos-launch" id="sideBtnPos">
+          <span class="nav-item-lead"><svg class="nav-ico" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/><path d="M3 4h2l2.4 11h10.6l2-7.5H6.2"/></svg><span data-i18n="sidePosLaunch">POS (Kasir)</span></span>
+          <span class="nav-ext" aria-hidden="true">↗</span>
+        </button>
+
+        <div class="nav-group" data-group="sales">
+          <button type="button" class="nav-group-toggle" aria-expanded="false">
+            <span class="nav-item-lead"><svg class="nav-ico" viewBox="0 0 24 24"><path d="M4 19h16"/><path d="M6 15l4-4 3 3 5-6"/></svg><span data-i18n="grpSales">Penjualan</span></span>
+            <svg class="nav-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="nav-sub" hidden>
+            <button type="button" class="nav-btn nav-sub-btn" data-tab="reconcile"><span class="nav-dot">•</span><span data-i18n="navReconcile">Pemeriksaan Pembayaran</span> <span class="nav-count" id="navRecCount">0</span></button>
+            <button type="button" class="nav-sub-btn nav-sub-link" data-go="pos-history"><span class="nav-dot">•</span><span data-i18n="navPosHistory">Riwayat &amp; Retur</span></button>
+          </div>
+        </div>
+
+        <button type="button" class="nav-btn" data-tab="reservations">
+          <span class="nav-item-lead"><svg class="nav-ico" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><span data-i18n="navReservations">Pesanan Ditahan</span></span>
+          <span class="nav-count" id="navResCount">0</span>
+        </button>
+
+        <button type="button" class="nav-btn" data-tab="purchasing">
+          <span class="nav-item-lead"><svg class="nav-ico" viewBox="0 0 24 24"><path d="M4 7h16v12H4z"/><path d="M8 7V5h8v2M4 11h16"/></svg><span data-i18n="navPurchasing">Pembelian &amp; Retur</span></span>
+        </button>
+
+        <div class="nav-group" data-group="inventory">
+          <button type="button" class="nav-group-toggle" aria-expanded="false">
+            <span class="nav-item-lead"><svg class="nav-ico" viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg><span data-i18n="grpInventory">Inventory (Stok)</span></span>
+            <svg class="nav-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="nav-sub" hidden>
+            <button type="button" class="nav-btn nav-sub-btn" id="navInvList" data-tab="inventory" data-inv-view="list"><span class="nav-dot">•</span><span data-i18n="navInventory">Persediaan &amp; Area</span> <span class="nav-count" id="navSkuCount">0</span></button>
+            <button type="button" class="nav-sub-btn nav-sub-link" id="navInvTransfer" data-inv-view="transfer"><span class="nav-dot">•</span><span data-i18n="subTransfer">Pindah Stok Antar Area</span></button>
+          </div>
+        </div>
+
+        <div class="nav-group" data-group="customers">
+          <button type="button" class="nav-group-toggle" aria-expanded="false">
+            <span class="nav-item-lead"><svg class="nav-ico" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5"/><circle cx="17" cy="9" r="2.2"/><path d="M16.5 14c2.4.3 4.5 1.9 4.5 4.5"/></svg><span data-i18n="grpCustomers">Pelanggan (CRM)</span></span>
+            <svg class="nav-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="nav-sub" hidden>
+            <button type="button" class="nav-btn nav-sub-btn" data-tab="customers"><span class="nav-dot">•</span><span data-i18n="navCustomers">Daftar Pelanggan</span></button>
+            <button type="button" class="nav-sub-btn nav-sub-muted" disabled><span class="nav-dot">•</span><span data-i18n="subLoyalty">Loyalitas</span> <span class="mini-tag">Planned</span></button>
+          </div>
+        </div>
+
+        <div class="nav-group" data-group="finance">
+          <button type="button" class="nav-group-toggle" aria-expanded="false">
+            <span class="nav-item-lead"><svg class="nav-ico" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg><span data-i18n="grpFinance">Keuangan &amp; Kas</span></span>
+            <svg class="nav-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="nav-sub" hidden>
+            <button type="button" class="nav-btn nav-sub-btn" data-tab="finance"><span class="nav-dot">•</span><span data-i18n="navFinance">Keuangan &amp; Pembukuan</span></button>
+            <button type="button" class="nav-btn nav-sub-btn" data-tab="assets"><span class="nav-dot">•</span><span data-i18n="navAssets">Daftar Aset Toko</span></button>
+          </div>
+        </div>
+
+        <div class="nav-group" data-group="reports">
+          <button type="button" class="nav-group-toggle" aria-expanded="false">
+            <span class="nav-item-lead"><svg class="nav-ico" viewBox="0 0 24 24"><path d="M4 19h16M7 16V10M12 16V5M17 16v-8"/></svg><span data-i18n="grpReports">Laporan &amp; Analitik</span></span>
+            <svg class="nav-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="nav-sub" hidden>
+            <button type="button" class="nav-btn nav-sub-btn" data-tab="reports"><span class="nav-dot">•</span><span data-i18n="navReports">Laporan &amp; Audit</span> <span class="nav-count" id="navAuditCount">0</span></button>
+          </div>
+        </div>
+
+        <div class="nav-group" data-group="master">
+          <button type="button" class="nav-group-toggle" aria-expanded="false">
+            <span class="nav-item-lead"><svg class="nav-ico" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg><span data-i18n="grpMaster">Master Data</span></span>
+            <svg class="nav-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="nav-sub" hidden>
+            <button type="button" class="nav-btn nav-sub-btn" data-tab="master-data"><span class="nav-dot">•</span><span data-i18n="subMasterProd">Produk &amp; Harga Satuan</span></button>
+          </div>
+        </div>
+
+        <div class="nav-group" data-group="tax">
+          <button type="button" class="nav-group-toggle" aria-expanded="false">
+            <span class="nav-item-lead"><svg class="nav-ico" viewBox="0 0 24 24"><circle cx="7.5" cy="7.5" r="2"/><circle cx="16.5" cy="16.5" r="2"/><path d="M18 6L6 18"/></svg><span data-i18n="grpTax">Pajak &amp; Kepatuhan</span></span>
+            <svg class="nav-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="nav-sub" hidden>
+            <button type="button" class="nav-sub-btn nav-sub-muted" disabled><span class="nav-dot">•</span><span data-i18n="subTaxMgmt">Manajemen Pajak</span> <span class="mini-tag warn">Pending</span></button>
+            <button type="button" class="nav-sub-btn nav-sub-muted" disabled><span class="nav-dot">•</span><span data-i18n="subTaxRecap">Rekap &amp; Rekonsiliasi</span></button>
+          </div>
+        </div>
+
+        <div class="nav-group" data-group="settings">
+          <button type="button" class="nav-group-toggle" aria-expanded="false">
+            <span class="nav-item-lead"><svg class="nav-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1-2 3.4-.2-.1a1.6 1.6 0 0 0-1.9.3l-.1.1h-3.9l-.1-.2a1.6 1.6 0 0 0-1.6-1.2h-.3l-3.4-2 .1-.2a1.6 1.6 0 0 0-.3-1.9l-.1-.1V9.5l.2-.1a1.6 1.6 0 0 0 1.2-1.6v-.3l2-3.4.2.1a1.6 1.6 0 0 0 1.9-.3l.1-.1h3.9l.1.2a1.6 1.6 0 0 0 1.6 1.2h.3l3.4 2-.1.2a1.6 1.6 0 0 0 .3 1.9l.1.1z"/></svg><span data-i18n="grpSettings">Pengaturan Sistem</span></span>
+            <svg class="nav-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="nav-sub" hidden>
+            <button type="button" class="nav-btn nav-sub-btn" data-tab="settings"><span class="nav-dot">•</span><span data-i18n="navSettings">Pengguna &amp; Pengaturan</span></button>
+          </div>
+        </div>
+
+        <button type="button" class="nav-btn nav-future" disabled>
+          <span class="nav-item-lead"><svg class="nav-ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span data-i18n="navHardware">Perangkat &amp; Hardware</span></span>
+          <span class="mini-tag">Future</span>
+        </button>
+
+        <button type="button" class="nav-btn nav-future" disabled>
+          <span class="nav-item-lead"><svg class="nav-ico" viewBox="0 0 24 24"><path d="M4 10l2-6h12l2 6"/><path d="M5 10v10h14V10M9 20v-5h6v5"/></svg><span data-i18n="navBranches">Manajemen Cabang</span></span>
+          <span class="mini-tag">Future</span>
+        </button>
+      </nav>
+
+      <!-- POS Navigation -->
+      <nav id="navPos" hidden>
+        <button type="button" class="nav-btn" data-tab="pos-checkout"><span data-i18n="navPosCheckout">Kasir &amp; Keranjang</span> <span class="nav-count" id="navCartCount">0</span></button>
+        <button type="button" class="nav-btn" data-tab="pos-shift"><span data-i18n="navPosShift">Sesi Kasir &amp; Shift</span></button>
+        <button type="button" class="nav-btn" data-tab="pos-history"><span data-i18n="navPosHistory">Riwayat &amp; Retur</span></button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="nx-retail-badge">
+          <div class="nx-rb-mark">N</div>
+          <div>
+            <strong>NEXORA Retail</strong>
+            <span data-i18n="footBadgeSub">Sistem Retail Cerdas • Lokal</span>
+          </div>
+        </div>
+        <span data-i18n="footDesc">Data simulasi terpisah tanpa koneksi internet maupun server luar.</span>
+        <div class="sim-security-note" data-i18n="simSecRoleNote">Simulasi Visual: Pembatasan peran di antarmuka bukan pengganti keamanan server / database.</div>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <div class="topbar-group">
+          <button type="button" class="icon-btn menu-trigger" id="btnMenuDrawer" aria-expanded="false" aria-controls="appSidebar" data-i18n-aria-label="ariaOpenMenu">☰</button>
+          <div class="seg-switch" role="group">
+            <button type="button" class="seg-btn active" id="wsBtnMgmt" data-ws="MGMT" aria-pressed="true" data-i18n="wsMgmt">Manajemen</button>
+            <button type="button" class="seg-btn" id="wsBtnPos" data-ws="POS" aria-pressed="false" data-i18n="wsPos">Kasir (POS)</button>
+          </div>
+          <select id="roleSelect" class="role-select">
+            <option value="OWNER" data-i18n="roleOwner">Peran: Pemilik / Pengelola</option>
+            <option value="ADMIN" data-i18n="roleAdmin">Peran: Admin / Gudang</option>
+            <option value="CASHIER" data-i18n="roleCashier">Peran: Kasir Harian</option>
+          </select>
+        </div>
+
+        <div class="topbar-group">
+          <button type="button" class="icon-btn top-search-pill" id="btnCmdLauncher" aria-expanded="false" aria-controls="cmdLauncher">
+            <span data-i18n="btnSearchCmd">Cari Cepat</span>
+            <span class="kbd-hint">Ctrl+K</span>
+          </button>
+          <div class="store-chip" title="Demo store label">
+            <span class="store-dot" aria-hidden="true"></span>
+            <span data-i18n="storeNameMock">Toko Utama</span>
+          </div>
+          <button type="button" class="icon-btn" id="btnNotif" aria-expanded="false" aria-controls="notifPanel">
+            <span data-i18n="btnNotif">Notifikasi</span>
+            <span class="notif-dot-count" id="notifBadge" hidden>0</span>
+          </button>
+          <div class="profile-chip" id="topProfileChip">
+            <span class="profile-avatar" aria-hidden="true">OW</span>
+            <span class="profile-role" id="topProfileRole">Owner</span>
+          </div>
+          <div class="seg-switch lang-switch" role="group" aria-label="Language">
+            <button type="button" class="seg-btn active" id="langId" data-lang="id" aria-pressed="true">ID</button>
+            <button type="button" class="seg-btn" id="langEn" data-lang="en" aria-pressed="false">EN</button>
+          </div>
+          <div class="mock-banner" data-i18n="mockBanner">MODE SIMULASI • TANPA SERVER</div>
+          <button type="button" class="btn danger sm" id="btnReset" data-i18n="btnReset">Atur Ulang Data</button>
+        </div>
+      </header>
+
+      <div class="recovery-banner" id="recoveryBanner" role="alert">
+        <div>
+          <strong data-i18n="recBannerTitle">Pemulihan Penyimpanan Diperlukan</strong> —
+          <span data-i18n="recBannerDesc">Data tersimpan tidak dapat dibaca. Penulisan otomatis dinonaktifkan agar data asli tidak tertimpa.</span>
+        </div>
+        <div class="filters">
+          <button type="button" class="btn sm warn" id="btnRecInspect" data-i18n="btnRecInspect">Lihat Status</button>
+          <button type="button" class="btn sm danger" id="btnRecReset" data-i18n="btnRecReset">Pulihkan dengan Data Awal</button>
+        </div>
+      </div>
+
+      <div class="pos-popup-bar" id="posPopupBar">
+        <div class="topbar-group">
+          <div class="brand-mark" style="width:30px;height:30px;font-size:14px;">N</div>
+          <strong style="font-size:14px;">NEXORA POS</strong>
+          <span class="maturity-pill maturity-active pos-mode-pill" data-i18n="posPopupBadge">POS MODE</span>
+          <span class="store-chip pos-meta-chip"><span class="store-dot" aria-hidden="true"></span><span data-i18n="storeNameMock">Toko Utama</span></span>
+          <span class="kbd-hint pos-kbd-f2">F2: Barcode</span>
+        </div>
+        <div class="topbar-group">
+          <button type="button" class="subnav-pill active" data-go="pos-checkout" data-i18n="navPosCheckout">Kasir &amp; Keranjang</button>
+          <button type="button" class="subnav-pill" data-go="pos-shift" data-i18n="navPosShift">Sesi Kasir &amp; Shift</button>
+          <button type="button" class="subnav-pill" data-go="pos-history" data-i18n="navPosHistory">Riwayat &amp; Retur</button>
+          <button type="button" class="btn sm" id="btnPosBackMgmt" data-i18n="btnBackMgmt">Kembali ke Manajemen</button>
+        </div>
+      </div>
+
+      <div class="content">
+        <!-- ==================== MANAGEMENT WORKSPACE ==================== -->
+
+        <!-- 1. DASHBOARD -->
+        <section class="tab-panel active" id="tab-dashboard">
+          <div class="quick-banner">
+            <div>
+              <h2 style="margin:0 0 3px;" data-i18n="welcomeTitle">Selamat Datang di NEXORA</h2>
+              <p class="hint" style="margin:0;" data-i18n="welcomeSub">Kelola persediaan, pemasok, keuangan, pesanan ditahan, dan kasir dari satu aplikasi terpadu.</p>
+            </div>
+            <div class="filters">
+              <button type="button" class="btn primary" id="btnQuickPos" data-i18n="quickToPos">Buka Ruang Kasir</button>
+              <button type="button" class="btn" data-go="inventory" data-i18n="quickToInv">Lihat Persediaan</button>
+            </div>
+          </div>
+
+          <div class="view-switch-bar">
+            <div class="view-seg" role="tablist" aria-label="Dashboard presentation view">
+              <button type="button" class="view-seg-btn active" id="dashViewOps" data-dash-view="ops" aria-pressed="true"><span data-i18n="dashViewOps">Ringkasan Operasional</span></button>
+              <button type="button" class="view-seg-btn" id="dashViewExec" data-dash-view="exec" aria-pressed="false"><span data-i18n="dashViewExec">Ringkasan Eksekutif</span></button>
+            </div>
+            <span class="maturity-pill maturity-pending" id="dashThresholdBadge" data-i18n="lowStockPlaceholderBadge">Batas stok menipis: default demo (Placeholder — Pending Owner)</span>
+          </div>
+
+          <section class="kpi-grid">
+            <div class="kpi cyan"><div class="label" data-i18n="kpiTotalSku">Total Jenis Barang</div><div class="val" id="kpiTotalSku">50</div></div>
+            <div class="kpi green"><div class="label" data-i18n="kpiSellable">Stok Siap Dijual</div><div class="val" id="kpiSellable">0</div></div>
+            <div class="kpi amber"><div class="label" data-i18n="kpiReserved">Stok Ditahan</div><div class="val" id="kpiReserved">0</div></div>
+            <div class="kpi red"><div class="label" data-i18n="kpiQuarantine">Barang Rusak / Dipisahkan</div><div class="val" id="kpiQuarantine">0</div></div>
+            <div class="kpi cyan"><div class="label" data-i18n="kpiNetSales">Omzet Bersih Hari Ini</div><div class="val" id="kpiSalesToday">Rp 0</div></div>
+          </section>
+
+          <div id="dashOpsView">
+          <div class="dash-mid-grid">
+            <div class="card">
+              <div class="card-head" style="margin-bottom:8px;">
+                <h2 data-i18n="dashTrendTitle">Tren Penjualan 7 Hari Terakhir</h2>
+                <span class="maturity-pill maturity-active" id="dashTrendBadge">Rp 0</span>
+              </div>
+              <div id="dashTrendChart" class="trend-chart-box"></div>
+              <p class="hint" id="dashTrendSummary" style="margin-top:6px;"></p>
+            </div>
+            <div class="card">
+              <h2 style="margin-bottom:10px;" data-i18n="dashQaTitle">Aksi Cepat</h2>
+              <div class="qa-grid">
+                <button type="button" class="qa-btn qa-blue" id="btnQaPos"><strong data-i18n="qaPos">POS (Kasir)</strong><span data-i18n="qaPosSub">Jendela baru</span></button>
+                <button type="button" class="qa-btn qa-mint" id="btnQaAddProd"><strong data-i18n="qaAddProd">Tambah Produk</strong><span data-i18n="qaAddSub">Barang baru</span></button>
+                <button type="button" class="qa-btn qa-amber" id="btnQaReceive"><strong data-i18n="qaReceive">Terima Barang</strong><span data-i18n="qaRcvSub">Pemasok masuk</span></button>
+                <button type="button" class="qa-btn qa-lav" data-go="reservations"><strong data-i18n="qaRes">Buat Reservasi</strong><span data-i18n="qaResSub">Tahan stok</span></button>
+                <button type="button" class="qa-btn qa-cyan" data-go="inventory"><strong data-i18n="qaMut">Mutasi Stok</strong><span data-i18n="qaMutSub">Antar area</span></button>
+                <button type="button" class="qa-btn qa-slate" data-go="reports"><strong data-i18n="qaRep">Laporan Harian</strong><span data-i18n="qaRepSub">Hanya baca</span></button>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-head" style="margin-bottom:8px;">
+                <h2 data-i18n="dashLowTitle">Peringatan Stok Menipis</h2>
+                <button type="button" class="btn sm" data-go="inventory" data-i18n="viewAll">Lihat Semua</button>
+              </div>
+              <div id="dashLowStockList" class="low-stock-list"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 data-i18n="flowTitle">Alur Operasional End-to-End (Visual 12)</h2>
+                <p class="hint" data-i18n="flowSub">Klik salah satu tahap untuk langsung menuju modul utamanya.</p>
+              </div>
+              <span class="maturity-pill maturity-active" data-i18n="flowBadge">Diagram Lokal</span>
+            </div>
+            <div class="e2e-flow" id="dashE2eFlow" role="navigation" aria-label="End-to-end process flow">
+              <button type="button" class="flow-node" data-go="inventory"><strong data-i18n="flowMaster">Master &amp; SKU</strong><span data-i18n="flowMasterSub">Produk &amp; area</span></button>
+              <span class="flow-arrow" aria-hidden="true">→</span>
+              <button type="button" class="flow-node" data-go="purchasing"><strong data-i18n="flowBuy">Pembelian</strong><span data-i18n="flowBuySub">Terima barang</span></button>
+              <span class="flow-arrow" aria-hidden="true">→</span>
+              <button type="button" class="flow-node" data-go="inventory"><strong data-i18n="flowInv">Persediaan</strong><span data-i18n="flowInvSub">Saldo &amp; mutasi</span></button>
+              <span class="flow-arrow" aria-hidden="true">→</span>
+              <button type="button" class="flow-node" data-go="reservations"><strong data-i18n="flowRes">Reservasi</strong><span data-i18n="flowResSub">DEC-01 / 02 / 03</span></button>
+              <span class="flow-arrow" aria-hidden="true">→</span>
+              <button type="button" class="flow-node flow-accent" id="btnFlowPos"><strong data-i18n="flowPos">Kasir (POS)</strong><span data-i18n="flowPosSub">Jendela terpisah</span></button>
+              <span class="flow-arrow" aria-hidden="true">→</span>
+              <button type="button" class="flow-node" data-go="finance"><strong data-i18n="flowFin">Keuangan</strong><span data-i18n="flowFinSub">Kas &amp; biaya</span></button>
+              <span class="flow-arrow" aria-hidden="true">→</span>
+              <button type="button" class="flow-node" data-go="reports"><strong data-i18n="flowRep">Laporan</strong><span data-i18n="flowRepSub">Hanya baca</span></button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 data-i18n="hubTitle">Akses Cepat Modul Manajemen</h2>
+                <p class="hint" data-i18n="hubSub">Navigasi langsung ke modul utama tanpa duplikasi tampilan.</p>
+              </div>
+              <span class="maturity-pill maturity-active" data-i18n="matBuildLabel">1.6.6-pdf-align</span>
+            </div>
+            <div class="hub-grid">
+              <button type="button" class="hub-tile" data-go="inventory"><strong data-i18n="navInventory">Persediaan &amp; Area</strong><span data-i18n="hubInvDesc">Katalog, saldo &amp; pindah stok</span></button>
+              <button type="button" class="hub-tile" data-go="reservations"><strong data-i18n="navReservations">Pesanan Ditahan</strong><span data-i18n="hubResDesc">Manajemen penjualan (tahanan)</span></button>
+              <button type="button" class="hub-tile" data-go="reconcile"><strong data-i18n="navReconcile">Pemeriksaan Pembayaran</strong><span data-i18n="hubRecDesc">Pembayaran terlambat (manual)</span></button>
+              <button type="button" class="hub-tile" data-go="purchasing"><strong data-i18n="navPurchasing">Pemasok &amp; Pembelian</strong><span data-i18n="hubPurDesc">Barang masuk &amp; retur pembelian</span></button>
+              <button type="button" class="hub-tile" data-go="customers"><strong data-i18n="navCustomers">Daftar Pelanggan</strong><span data-i18n="hubCustDesc">Data pelanggan (Loyalitas: Planned)</span></button>
+              <button type="button" class="hub-tile" data-go="finance"><strong data-i18n="navFinance">Keuangan &amp; Pembukuan</strong><span data-i18n="hubFinDesc">Arus kas &amp; biaya operasional</span></button>
+              <button type="button" class="hub-tile" data-go="assets"><strong data-i18n="navAssets">Daftar Aset Toko</strong><span data-i18n="hubAssetDesc">Terpisah dari stok dagangan</span></button>
+              <button type="button" class="hub-tile" data-go="reports"><strong data-i18n="navReports">Laporan &amp; Audit</strong><span data-i18n="hubRepDesc">Tampilan hanya baca</span></button>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-head">
+                <h2 data-i18n="recentActivity">Aktivitas Terbaru</h2>
+                <button type="button" class="btn sm" data-go="reports" data-i18n="viewAll">Lihat Semua</button>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th data-i18n="colTime">Waktu</th><th data-i18n="colActivity">Aktivitas</th><th data-i18n="colResult">Hasil</th></tr></thead>
+                  <tbody id="dashAuditBody"></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-head">
+                <h2 data-i18n="recentSales">Penjualan Terbaru</h2>
+                <button type="button" class="btn sm" id="btnDashToHistory" data-i18n="viewAll">Lihat Semua</button>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th data-i18n="colReceiptNo">No. Nota</th><th data-i18n="colPayment">Pembayaran</th><th data-i18n="colStatus">Status</th><th class="num" data-i18n="colTotal">Total</th></tr></thead>
+                  <tbody id="dashSalesBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+          </div>
+
+          <div id="dashExecView" hidden>
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h2 data-i18n="execTitle">Ringkasan Eksekutif (Hanya Baca)</h2>
+                  <p class="hint" data-i18n="execSub">Berbagi sumber data lokal dengan Ringkasan Operasional tanpa duplikasi state.</p>
+                </div>
+                <div class="filters">
+                  <label class="inline-lbl"><span data-i18n="execPeriodLbl">Periode</span>
+                    <select id="execPeriod">
+                      <option value="today" data-i18n="execPeriodToday">Hari Ini</option>
+                      <option value="7d" selected data-i18n="execPeriod7d">7 Hari Terakhir</option>
+                      <option value="all" data-i18n="execPeriodAll">Semua Data</option>
+                    </select>
+                  </label>
+                  <span class="maturity-pill maturity-pending" data-i18n="matDec04Short">DEC-04: Pending Owner</span>
+                </div>
+              </div>
+              <div class="kpi-grid" id="execKpiGrid">
+                <div class="kpi cyan"><div class="label" data-i18n="execRevLbl">Omzet Bersih</div><div class="val" id="execRev">Rp 0</div></div>
+                <div class="kpi green"><div class="label" data-i18n="execTxLbl">Jumlah Transaksi</div><div class="val" id="execTxCount">0</div></div>
+                <div class="kpi amber"><div class="label" data-i18n="execAvgLbl">Rata-rata Nota</div><div class="val" id="execAvgTicket">Rp 0</div></div>
+                <div class="kpi red"><div class="label" data-i18n="execRiskLbl">Item Berisiko (Stok Tipis)</div><div class="val" id="execRiskCount">0</div></div>
+                <div class="kpi"><div class="label" data-i18n="execMarginLbl">Margin / Laba Kotor</div><div class="val kpi-val-pending" id="execMargin">Pending</div><div class="kpi-pending-note" data-i18n="execMarginNote">Menunggu keputusan DEC-04</div></div>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="card">
+                <div class="card-head">
+                  <h2 data-i18n="dashTrendTitle">Tren Penjualan 7 Hari Terakhir</h2>
+                  <span class="maturity-pill maturity-active" id="execTrendBadge">Rp 0</span>
+                </div>
+                <div id="execTrendChart" class="trend-chart-box"></div>
+                <p class="hint" id="execTrendSummary" style="margin-top:6px;"></p>
+              </div>
+              <div class="card">
+                <div class="card-head">
+                  <h2 data-i18n="execCatTitle">Komposisi Kategori Produk</h2>
+                  <span class="maturity-pill maturity-active" id="execCatTotal">0 SKU</span>
+                </div>
+                <div id="execDonutChart" class="donut-chart-wrap"></div>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="card">
+                <div class="card-head">
+                  <h2 data-i18n="repTopTitle">5 Barang Terlaris</h2>
+                  <span class="hint" data-i18n="execReadOnlyHint">Hanya baca</span>
+                </div>
+                <div class="table-wrap">
+                  <table>
+                    <thead><tr><th data-i18n="colProdName">Nama Barang</th><th class="num" data-i18n="colSold">Terjual</th><th class="num" data-i18n="colAmount">Nominal</th></tr></thead>
+                    <tbody id="execTopBody"></tbody>
+                  </table>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card-head">
+                  <h2 data-i18n="execRiskTitle">Risiko Stok Menipis</h2>
+                  <button type="button" class="btn sm" data-go="inventory" data-i18n="viewAll">Lihat Semua</button>
+                </div>
+                <div class="table-wrap">
+                  <table>
+                    <thead><tr><th data-i18n="colProdName">Nama Barang</th><th class="num" data-i18n="locPos">Rak Kasir</th><th class="num" data-i18n="locGud">Gudang Utama</th></tr></thead>
+                    <tbody id="execRiskBody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. INVENTORY & TRANSFER (PDF Visual 12 Upgrade) -->
+        <section class="tab-panel" id="tab-inventory">
+          <div class="module-subnav">
+            <div class="subnav-links">
+              <button type="button" class="subnav-pill active" data-go="inventory" data-i18n="navInventory">Persediaan &amp; Area</button>
+              <button type="button" class="subnav-pill" data-go="purchasing" data-i18n="navPurchasing">Pembelian &amp; Retur</button>
+            </div>
+            <span class="maturity-pill maturity-pending" data-i18n="matDec04Short">DEC-04: Pending Owner</span>
+          </div>
+          <section class="rep-kpi-grid" id="invKpiWrap">
+            <div class="kpi cyan"><div class="label" data-i18n="kpiTotalSku">Total Jenis Barang</div><div class="val" id="invKpiSku">0</div></div>
+            <div class="kpi green"><div class="label" data-i18n="kpiSellable">Stok Siap Dijual</div><div class="val" id="invKpiAvail">0</div></div>
+            <div class="kpi amber"><div class="label" data-i18n="kpiReserved">Stok Ditahan</div><div class="val" id="invKpiRes">0</div></div>
+            <div class="kpi red"><div class="label" data-i18n="kpiQuarantine">Barang Rusak / Dipisahkan</div><div class="val" id="invKpiQrn">0</div></div>
+          </section>
+          <div class="grid-2" id="invDonutWrap">
+            <div class="card">
+              <div class="card-head">
+                <h3 style="margin:0;" data-i18n="invDonutTitle">Komposisi Status Persediaan</h3>
+                <span class="maturity-pill maturity-active" id="invDonutBadge">0 unit</span>
+              </div>
+              <div id="invStatusDonut" class="donut-chart-wrap"></div>
+            </div>
+            <div class="card">
+              <div class="card-head">
+                <h3 style="margin:0;" data-i18n="dashLowTitle">Peringatan Stok Menipis</h3>
+                <span class="maturity-pill maturity-pending" data-i18n="lowStockPlaceholderBadge">Placeholder — Pending Owner</span>
+              </div>
+              <div id="invLowList" class="low-stock-list"></div>
+            </div>
+          </div>
+          <div class="card" id="invTransferView" hidden>
+            <div class="card-head">
+              <div>
+                <h2 data-i18n="transferTitle">Pindah Stok Antar Area</h2>
+                <p class="hint" data-i18n="transferSub">Pindahkan cadangan dari Gudang Utama ke Rak Kasir, atau pisahkan barang rusak. Barang dari Area Barang Rusak hanya dapat kembali melalui tombol pemulihan khusus.</p>
+              </div>
+              <div class="sim-security-inline" data-i18n="simSecTransfer">Simulasi UI • Bukan validasi backend/RPC</div>
+            </div>
+            <div class="grid-3">
+              <label><span data-i18n="lblProduct">Pilih Barang</span><select id="trSku"></select></label>
+              <label><span data-i18n="lblFromArea">Area Asal</span>
+                <select id="trFrom">
+                  <option value="GUD-A1" data-i18n="locGud">Gudang Utama</option>
+                  <option value="POS-A1" data-i18n="locPos">Rak Kasir</option>
+                  <option value="QRN-A1" data-i18n="locQrn">Area Barang Rusak</option>
+                </select>
+              </label>
+              <label><span data-i18n="lblToArea">Area Tujuan</span>
+                <select id="trTo">
+                  <option value="POS-A1" data-i18n="locPos">Rak Kasir</option>
+                  <option value="GUD-A1" data-i18n="locGud">Gudang Utama</option>
+                  <option value="QRN-A1" data-i18n="locQrn">Area Barang Rusak</option>
+                </select>
+              </label>
+              <label><span data-i18n="lblQty">Jumlah</span><input id="trQty" type="number" min="0" value="0" /></label>
+              <label><span data-i18n="lblStaffNote">Catatan Petugas</span><input id="trNote" type="text" data-i18n-placeholder="phTransferNote" placeholder="Pengisian rak depan..." /></label>
+              <div style="display:flex;align-items:end;margin-bottom:9px;">
+                <button type="button" class="btn primary" style="width:100%;" id="btnTransfer" data-i18n="btnRunTransfer">Jalankan Pindah Stok</button>
+              </div>
+            </div>
+            <div id="trStockPreview" style="margin-top:8px;"></div>
+            <pre class="log" id="trLog"></pre>
+            <div style="margin-top:14px;">
+              <h3 style="margin:0 0 8px;font-size:14px;" data-i18n="trHistTitle">Riwayat Pemindahan Barang</h3>
+              <div class="table-wrap" style="max-height:260px;">
+                <table>
+                  <thead><tr><th data-i18n="colTime">Waktu</th><th data-i18n="colProdName">Barang</th><th data-i18n="colNote">Rincian Pemindahan</th><th data-i18n="colResult">Hasil</th></tr></thead>
+                  <tbody id="trHistoryBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" id="invTableCard">
+            <div class="card-head">
+              <div>
+                <h2 data-i18n="invTableTitle">Persediaan &amp; Area Penyimpanan</h2>
+                <p class="hint" data-i18n="invTableSub">Barang di Area Barang Rusak selalu berjumlah 0 pada kolom Tersedia Dijual.</p>
+              </div>
+              <div class="filters">
+                <button type="button" class="btn good" id="btnReceiveGoods" data-i18n="btnReceive">+ Terima Barang Masuk</button>
+                <button type="button" class="btn primary" id="btnAddProduct" data-i18n="btnAddProd">+ Tambah Barang Baru</button>
+                <input id="invSearch" type="search" data-i18n-placeholder="phSearchProd" placeholder="Cari kode atau nama barang..." />
+                <select id="invStatus">
+                  <option value="ALL" data-i18n="optAllStatus">Semua Status Barang</option>
+                  <option value="SELLABLE" data-i18n="lblSellable">Siap Jual</option>
+                  <option value="BUNDLE" data-i18n="lblBundle">Paket</option>
+                  <option value="QUARANTINE" data-i18n="lblQuarantine">Rusak / Dipisahkan</option>
+                </select>
+                <select id="invLoc">
+                  <option value="ALL" data-i18n="optAllAreas">Semua Area</option>
+                  <option value="POS-A1" data-i18n="locPos">Rak Kasir</option>
+                  <option value="GUD-A1" data-i18n="locGud">Gudang Utama</option>
+                  <option value="QRN-A1" data-i18n="locQrn">Area Barang Rusak</option>
+                </select>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th data-i18n="colSku">Kode Barang</th>
+                    <th data-i18n="colProdName">Nama Barang</th>
+                    <th data-i18n="colUnit">Satuan</th>
+                    <th data-i18n="colStatus">Status</th>
+                    <th data-i18n="colArea">Area Penyimpanan</th>
+                    <th class="num" data-i18n="colPrice">Harga Satuan</th>
+                    <th class="num" data-i18n="colPhysical">Stok Fisik</th>
+                    <th class="num" data-i18n="colReserved">Ditahan</th>
+                    <th class="num" data-i18n="colAvail">Tersedia Dijual</th>
+                    <th data-i18n="colAction">Tindakan</th>
+                  </tr>
+                </thead>
+                <tbody id="inventoryBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. RESERVATIONS -->
+        <section class="tab-panel" id="tab-reservations">
+          <div class="module-subnav">
+            <div class="subnav-links">
+              <button type="button" class="subnav-pill active" data-go="reservations" data-i18n="navReservations">Pesanan Ditahan</button>
+              <button type="button" class="subnav-pill" data-go="reconcile" data-i18n="navReconcile">Pemeriksaan Pembayaran</button>
+              <button type="button" class="subnav-pill" data-go="pos-history" data-i18n="navPosHistory">Riwayat &amp; Retur</button>
+            </div>
+            <span class="maturity-pill maturity-active" data-i18n="matSalesModule">Sales Management</span>
+          </div>
+          <section class="kpi-grid">
+            <div class="kpi amber"><div class="label" data-i18n="resKpiActiveLbl">Pesanan Aktif</div><div class="val" id="resKpiActive">0</div></div>
+            <div class="kpi cyan"><div class="label" data-i18n="resKpiRecLbl">Perlu Rekonsiliasi</div><div class="val" id="resKpiPending">0</div></div>
+            <div class="kpi green"><div class="label" data-i18n="resKpiDoneLbl">Sudah Dilunasi</div><div class="val" id="resKpiDone">0</div></div>
+            <div class="kpi cyan"><div class="label" data-i18n="resKpiValLbl">Nilai Pesanan Aktif</div><div class="val" id="resKpiVal">Rp 0</div></div>
+          </section>
+          <div class="card">
+            <h2 data-i18n="resFormTitle">Buat Pesanan Ditahan Baru</h2>
+            <p class="hint" data-i18n="resFormSub">Setiap pesanan hanya mengambil stok dari satu area penyimpanan dan harus terpenuhi seluruhnya.</p>
+            <div class="grid-2" style="margin-top:10px;">
+              <label><span data-i18n="lblCustomerReq">Nama Pemesan / Instansi *</span><input id="resCustomer" type="text" data-i18n-placeholder="phResCustomer" placeholder="Contoh: Ibu Sari / Toko Berkah" /></label>
+              <label><span data-i18n="lblPhoneReq">Nomor Telepon / WhatsApp *</span><input id="resPhone" type="tel" data-i18n-placeholder="phResPhone" placeholder="Contoh: 081234567890" /></label>
+              <label><span data-i18n="lblBatchOpt">Catatan Batch / Referensi (Opsional)</span><input id="resBatchNote" type="text" data-i18n-placeholder="phResBatch" placeholder="Contoh: Kode Batch A1" /></label>
+              <label><span data-i18n="lblDueOpt">Batas Waktu Tunggu (Opsional)</span><input id="resDueAt" type="datetime-local" /></label>
+              <label><span data-i18n="lblSourceArea">Area Penyimpanan Asal</span><select id="resLoc"></select></label>
+              <label><span data-i18n="lblQuickSearch">Cari Cepat Barang</span><input id="resSearch" type="search" data-i18n-placeholder="phSearchProd" placeholder="Cari kode atau nama barang..." /></label>
+            </div>
+            <div class="res-pick-head">
+              <span class="hint" id="resSelectedInfo"></span>
+              <div class="res-qty-bar">
+                <span class="hint" style="margin:0;" data-i18n="lblQty">Jumlah</span>
+                <div class="qty-ctrl">
+                  <button type="button" id="resQtyDec">−</button>
+                  <input id="resQty" type="number" min="1" value="2" class="res-qty-input" />
+                  <button type="button" id="resQtyInc">+</button>
+                </div>
+                <button type="button" class="btn primary" id="btnCreateRes" data-i18n="btnSaveRes">Simpan Pesanan Ditahan</button>
+              </div>
+            </div>
+            <select id="resSku" hidden aria-hidden="true"></select>
+            <div class="res-catalog-grid" id="resCatalog"></div>
+            <pre class="log" id="resLog"></pre>
+          </div>
+
+          <div class="card">
+            <h2 data-i18n="resListTitle">Daftar Pesanan Ditahan</h2>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th data-i18n="colOrderCust">Pesanan &amp; Pemesan</th><th data-i18n="colProdName">Barang</th><th data-i18n="colArea">Area</th><th class="num" data-i18n="lblQty">Jumlah</th><th data-i18n="colStatus">Status</th><th data-i18n="colAction">Tindakan</th></tr>
+                </thead>
+                <tbody id="resBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. RECONCILIATION -->
+        <section class="tab-panel" id="tab-reconcile">
+          <div class="module-subnav">
+            <div class="subnav-links">
+              <button type="button" class="subnav-pill" data-go="reservations" data-i18n="navReservations">Pesanan Ditahan</button>
+              <button type="button" class="subnav-pill active" data-go="reconcile" data-i18n="navReconcile">Pemeriksaan Pembayaran</button>
+              <button type="button" class="subnav-pill" data-go="pos-history" data-i18n="navPosHistory">Riwayat &amp; Retur</button>
+            </div>
+            <span class="maturity-pill maturity-active" data-i18n="matDec03Short">DEC-03: Pemeriksaan Manual</span>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 data-i18n="recTitle">Pemeriksaan Pembayaran Terlambat</h2>
+                <p class="hint" data-i18n="recSub">Pembayaran yang diterima setelah batas waktu pesanan habis tidak memotong stok secara otomatis.</p>
+              </div>
+              <button type="button" class="btn warn" id="btnSimLate" data-i18n="btnSimLate">Uji Pembayaran Terlambat</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th data-i18n="colOrderNo">No. Pesanan</th><th data-i18n="colProdName">Barang</th><th class="num" data-i18n="lblQty">Jumlah</th><th class="num" data-i18n="colAmount">Nominal</th><th data-i18n="colPayStatus">Status Bayar</th><th data-i18n="colStatus">Status</th><th data-i18n="colAction">Tindakan</th></tr>
+                </thead>
+                <tbody id="recBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. PURCHASING & SUPPLIERS (PDF Visual 02/18 Upgrade) -->
+        <section class="tab-panel" id="tab-purchasing">
+          <section class="rep-kpi-grid">
+            <div class="kpi cyan"><div class="label" data-i18n="purKpiSup">Total Pemasok</div><div class="val" id="purKpiSup">0</div></div>
+            <div class="kpi green"><div class="label" data-i18n="purKpiDocs">Dokumen Penerimaan (RCV)</div><div class="val" id="purKpiDocs">0</div></div>
+            <div class="kpi rep-kpi-lav"><div class="label" data-i18n="purKpiUnits">Total Unit Masuk</div><div class="val" id="purKpiUnits">0</div></div>
+            <div class="kpi amber"><div class="label" data-i18n="finPurchase">Belanja Barang Masuk</div><div class="val" id="purKpiSpend">Rp 0</div></div>
+          </section>
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 data-i18n="purFlowTitle">Alur Pembelian &amp; Daftar Pemasok (Visual 02 &amp; 17)</h2>
+                <p class="hint" data-i18n="purFlowSub">Ringkasan pemasok dan status dokumen penerimaan (simulasi lokal).</p>
+              </div>
+              <span class="maturity-pill maturity-active" id="purRetQueueBadge">Sales Return: 0 • Purchase Ref: 0</span>
+            </div>
+            <div class="po-stepper" aria-label="Receiving workflow">
+              <div class="po-step done"><span data-i18n="poStep1">1. Draft PO</span></div>
+              <div class="po-step active"><span data-i18n="poStep2">2. Diterima (RCV)</span></div>
+              <div class="po-step"><span data-i18n="poStep3">3. Verifikasi</span></div>
+              <div class="po-step"><span data-i18n="poStep4">4. Retur Ref. (DEC-04)</span></div>
+            </div>
+            <div class="supplier-grid" id="supplierGrid"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 data-i18n="purTitle">Pemasok &amp; Penerimaan Barang Masuk</h2>
+                <p class="hint" data-i18n="purSub">Catat pemasok dan setiap barang masuk ke Gudang Utama atau Rak Kasir beserta harga modalnya.</p>
+              </div>
+              <div class="filters">
+                <button type="button" class="btn good" id="btnPurReceive" data-i18n="btnReceive">+ Terima Barang Masuk</button>
+                <button type="button" class="btn warn" id="btnOpenPurchaseReturn" data-i18n="btnAddPurRet">+ Catat Retur Pembelian</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th data-i18n="colDocId">No. Penerimaan</th><th data-i18n="colTime">Waktu</th><th data-i18n="colSupplier">Pemasok</th><th data-i18n="colDocNo">No. Surat Jalan</th><th data-i18n="colProdName">Barang</th><th data-i18n="colArea">Area Tujuan</th><th class="num" data-i18n="lblQty">Jumlah</th><th class="num" data-i18n="colCost">Harga Modal</th></tr></thead>
+                <tbody id="purBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card" id="purRetCard">
+            <div class="card-head">
+              <div>
+                <h2 data-i18n="purRetTitle">Referensi Retur Pembelian (Terpisah dari Retur Penjualan)</h2>
+                <p class="hint" data-i18n="purRetSub">Hanya mencatat draf/referensi dokumen pada simulasi lokal. Tidak memotong stok, Keuangan, HPP, atau valuasi persediaan secara otomatis.</p>
+              </div>
+              <span class="maturity-pill maturity-pending" data-i18n="matDec04Short">DEC-04: Pending Owner</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th data-i18n="colPrId">No. Referensi</th>
+                    <th data-i18n="colSourceRcv">Asal Penerimaan</th>
+                    <th data-i18n="colProdName">Barang &amp; Jumlah</th>
+                    <th data-i18n="colStatus">Status</th>
+                    <th data-i18n="colDecisionStatus">Keputusan</th>
+                    <th data-i18n="colActor">Pencatat</th>
+                    <th data-i18n="colTime">Waktu</th>
+                    <th data-i18n="colAuditRef">Ref. Audit</th>
+                  </tr>
+                </thead>
+                <tbody id="purchaseReturnBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. CUSTOMERS (PDF Visual 07/20 Upgrade) -->
+        <section class="tab-panel" id="tab-customers">
+          <div class="module-subnav">
+            <span class="hint" style="margin:0;" data-i18n="custLoyaltySub">Program loyalitas &amp; keanggotaan belum aktif pada simulasi ini.</span>
+            <span class="maturity-pill maturity-planned" data-i18n="matLoyaltyPlanned">Loyalty &amp; Membership: Planned</span>
+          </div>
+          <section class="rep-kpi-grid">
+            <div class="kpi cyan"><div class="label" data-i18n="navCustomers">Daftar Pelanggan</div><div class="val" id="custKpiTotal">0</div></div>
+            <div class="kpi green"><div class="label" data-i18n="custKpiActive">Pernah Bertransaksi</div><div class="val" id="custKpiActive">0</div></div>
+            <div class="kpi rep-kpi-lav"><div class="label" data-i18n="custKpiSpend">Total Belanja Tercatat</div><div class="val" id="custKpiSpend">Rp 0</div></div>
+            <div class="kpi amber"><div class="label" data-i18n="custKpiTier">Tier / Poin Loyalitas</div><div class="val kpi-val-pending">Planned</div><div class="kpi-pending-note">LOY-01: Pending Owner</div></div>
+          </section>
+          <div class="card">
+            <div class="card-head">
+              <h3 style="margin:0;" data-i18n="custDonutTitle">Segmentasi Pelanggan (Simulasi Lokal)</h3>
+              <span class="maturity-pill maturity-planned">LOY-01: Planned</span>
+            </div>
+            <div id="custSegDonut" class="donut-chart-wrap"></div>
+          </div>
+          <div class="grid-2">
+            <div class="card">
+              <h2 data-i18n="custAddTitle">Tambah Pelanggan</h2>
+              <label><span data-i18n="lblCustName">Nama Pelanggan / Instansi *</span><input id="custName" type="text" data-i18n-placeholder="phCustName" placeholder="Nama lengkap pelanggan" /></label>
+              <label><span data-i18n="lblPhoneReq">Nomor Telepon / WhatsApp *</span><input id="custPhone" type="tel" placeholder="0812..." /></label>
+              <label><span data-i18n="lblAddress">Alamat / Catatan (Opsional)</span><input id="custNote" type="text" /></label>
+              <button type="button" class="btn primary" id="btnAddCustomer" data-i18n="btnSaveCust">Simpan Pelanggan</button>
+            </div>
+            <div class="card">
+              <h2 data-i18n="custListTitle">Daftar Pelanggan Terdaftar</h2>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th data-i18n="colCustName">Nama</th><th data-i18n="colPhone">Telepon</th><th data-i18n="colNote">Catatan</th><th data-i18n="colAction">Tindakan</th></tr></thead>
+                  <tbody id="custBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. FINANCE & BOOKKEEPING -->
+        <section class="tab-panel" id="tab-finance">
+          <div class="module-subnav">
+            <div class="subnav-links">
+              <button type="button" class="subnav-pill active" data-go="finance" data-i18n="navFinance">Keuangan &amp; Pembukuan</button>
+              <button type="button" class="subnav-pill" data-go="assets" data-i18n="navAssets">Daftar Aset Toko</button>
+            </div>
+            <span class="maturity-pill maturity-pending" data-i18n="matTaxPending">Pajak / PPN: Pending Owner</span>
+          </div>
+          <section class="kpi-grid">
+            <div class="kpi green"><div class="label" data-i18n="finCashIn">Pemasukan Penjualan Bersih</div><div class="val" id="finCashIn">Rp 0</div></div>
+            <div class="kpi amber"><div class="label" data-i18n="finPurchase">Belanja Barang Masuk</div><div class="val" id="finPurchase">Rp 0</div></div>
+            <div class="kpi red"><div class="label" data-i18n="finExpense">Biaya Operasional</div><div class="val" id="finExpense">Rp 0</div></div>
+            <div class="kpi cyan"><div class="label" data-i18n="finNet">Selisih Bersih Arus Kas</div><div class="val" id="finNet">Rp 0</div></div>
+          </section>
+          <div class="grid-3" id="finAccountsGrid" style="margin-bottom:4px;">
+            <div class="kpi green"><div class="label" data-i18n="finAccCash">Kas Laci Kasir (Simulasi)</div><div class="val" id="finAccCash">Rp 0</div></div>
+            <div class="kpi cyan"><div class="label" data-i18n="finAccBank">Bank / QRIS / Non-Tunai (Simulasi)</div><div class="val" id="finAccBank">Rp 0</div></div>
+            <div class="kpi amber"><div class="label" data-i18n="finAccTax">Pajak / PPN 11% (Placeholder)</div><div class="val kpi-val-pending">Pending</div><div class="kpi-pending-note" data-i18n="matTaxPending">Pajak / PPN: Pending Owner</div></div>
+          </div>
+          <div class="grid-2">
+            <div class="card">
+              <h2 data-i18n="expAddTitle">Catat Biaya Operasional</h2>
+              <label><span data-i18n="lblExpTitle">Keterangan Biaya *</span><input id="expTitle" type="text" data-i18n-placeholder="phExpTitle" placeholder="Contoh: Listrik / Plastik / Kebersihan" /></label>
+              <label><span data-i18n="lblAmount">Nominal (Rp) *</span><input id="expAmount" type="number" min="0" step="1000" /></label>
+              <button type="button" class="btn primary" id="btnAddExpense" data-i18n="btnSaveExp">Catat Biaya</button>
+            </div>
+            <div class="card">
+              <h2 data-i18n="expListTitle">Riwayat Biaya Operasional</h2>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th data-i18n="colTime">Waktu</th><th data-i18n="colNote">Keterangan</th><th class="num" data-i18n="colAmount">Nominal</th></tr></thead>
+                  <tbody id="expBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 8. ASSETS -->
+        <section class="tab-panel" id="tab-assets">
+          <div class="module-subnav">
+            <div class="subnav-links">
+              <button type="button" class="subnav-pill" data-go="finance" data-i18n="navFinance">Keuangan &amp; Pembukuan</button>
+              <button type="button" class="subnav-pill active" data-go="assets" data-i18n="navAssets">Daftar Aset Toko</button>
+            </div>
+            <span class="maturity-pill maturity-active" data-i18n="matAssetSep">Terpisah dari Stok Dagangan</span>
+          </div>
+          <div class="grid-2">
+            <div class="card">
+              <h2 data-i18n="assetAddTitle">Tambah Aset Toko</h2>
+              <p class="hint" data-i18n="assetSub">Dipisahkan dari stok barang dagangan agar pencatatan inventaris tetap rapi.</p>
+              <label><span data-i18n="lblAssetName">Nama Aset *</span><input id="assetName" type="text" data-i18n-placeholder="phAssetName" placeholder="Contoh: Lemari Pendingin / Timbangan" /></label>
+              <label><span data-i18n="lblAssetCond">Kondisi</span>
+                <select id="assetCond">
+                  <option value="GOOD" data-i18n="condGood">Baik</option>
+                  <option value="SERVICE" data-i18n="condService">Perlu Perawatan</option>
+                </select>
+              </label>
+              <label><span data-i18n="lblAssetVal">Perkiraan Nilai (Rp)</span><input id="assetVal" type="number" min="0" step="10000" /></label>
+              <button type="button" class="btn primary" id="btnAddAsset" data-i18n="btnSaveAsset">Simpan Aset</button>
+            </div>
+            <div class="card">
+              <h2 data-i18n="assetListTitle">Daftar Aset Toko</h2>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th data-i18n="colAssetName">Nama Aset</th><th data-i18n="colCondition">Kondisi</th><th class="num" data-i18n="colValue">Perkiraan Nilai</th></tr></thead>
+                  <tbody id="assetBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 9. REPORTS & AUDIT (PDF Visual 09/23 Upgrade — Read-Only Local Data) -->
+        <section class="tab-panel" id="tab-reports">
+          <div class="rep-header">
+            <div>
+              <h2 style="margin:0 0 2px;font-size:20px;" data-i18n="repPageTitle">Laporan &amp; Analitik</h2>
+              <p class="hint" style="margin:0;" data-i18n="repReadOnlySub">Ringkasan laporan dan audit bersifat hanya baca (read-only) dari data simulasi lokal.</p>
+            </div>
+            <div class="filters">
+              <span class="maturity-pill maturity-proposed" data-i18n="matReadOnly">Hanya Baca (Read-Only)</span>
+              <button type="button" class="btn good sm" id="btnRepExportCsv" data-i18n="btnExportCsv">Ekspor CSV</button>
+              <button type="button" class="btn sm" id="btnRepPrint" data-i18n="btnPrintRep">Cetak Laporan</button>
+            </div>
+          </div>
+
+          <div class="rep-subtabs" id="repSubtabs" role="tablist" aria-label="Report sections">
+            <button type="button" class="rep-subtab active" data-rep-sub="sales" data-i18n="repTabSales">Analitik Penjualan</button>
+            <button type="button" class="rep-subtab" data-rep-sub="tx" data-i18n="repTabTx">Laporan Transaksi</button>
+            <button type="button" class="rep-subtab" data-rep-sub="stock" data-i18n="repTabStock">Laporan Stok</button>
+            <button type="button" class="rep-subtab" data-rep-sub="buy" data-i18n="repTabBuy">Laporan Pembelian</button>
+            <button type="button" class="rep-subtab" data-rep-sub="fin" data-i18n="repTabFin">Laporan Keuangan</button>
+            <button type="button" class="rep-subtab" data-rep-sub="cust" data-i18n="repTabCust">Analitik Pelanggan</button>
+          </div>
+
+          <div class="card rep-filter-bar">
+            <div class="rep-filter-row">
+              <label class="rep-flt"><span data-i18n="execPeriodLbl">Periode</span>
+                <select id="repPeriod">
+                  <option value="7d" selected data-i18n="execPeriod7d">7 Hari Terakhir</option>
+                  <option value="today" data-i18n="execPeriodToday">Hari Ini</option>
+                  <option value="all" data-i18n="execPeriodAll">Semua Data</option>
+                </select>
+              </label>
+              <label class="rep-flt"><span data-i18n="repCatLbl">Kategori</span>
+                <select id="repCatFilter">
+                  <option value="ALL" data-i18n="catAll">Semua Produk</option>
+                  <option value="STAPLES" data-i18n="catStaples">Bahan Pokok</option>
+                  <option value="DRINKS" data-i18n="catDrinks">Minuman</option>
+                  <option value="CARE" data-i18n="catCare">Kebersihan &amp; Rumah</option>
+                  <option value="BUNDLE" data-i18n="catBundle">Paket / Bundle</option>
+                  <option value="OTHER" data-i18n="catOther">Lainnya</option>
+                </select>
+              </label>
+              <label class="rep-flt"><span data-i18n="colPayment">Pembayaran</span>
+                <select id="repPayFilter">
+                  <option value="ALL" data-i18n="optAllMethods">Semua Metode</option>
+                  <option value="CASH" data-i18n="payCash">Tunai</option>
+                  <option value="QRIS">QRIS</option>
+                  <option value="TRANSFER" data-i18n="payTransfer">Transfer Bank</option>
+                  <option value="CARD" data-i18n="payCard">Kartu</option>
+                  <option value="EWALLET" data-i18n="payEwallet">Dompet Digital</option>
+                </select>
+              </label>
+              <button type="button" class="btn sm" id="btnRepRefresh" data-i18n="btnRefresh">Muat Ulang</button>
+            </div>
+          </div>
+
+          <section class="rep-kpi-grid">
+            <div class="kpi cyan"><div class="label" data-i18n="repTotalSales">Total Penjualan</div><div class="val" id="repKpiSales">Rp 0</div><div class="kpi-pending-note" id="repKpiSalesNote">—</div></div>
+            <div class="kpi green"><div class="label" data-i18n="execMarginLbl">Laba Kotor</div><div class="val kpi-val-pending">Pending</div><div class="kpi-pending-note" data-i18n="matDec04Short">DEC-04: Pending Owner</div></div>
+            <div class="kpi rep-kpi-lav"><div class="label" data-i18n="repMarginPct">Margin Laba</div><div class="val kpi-val-pending">Pending</div><div class="kpi-pending-note" data-i18n="matDec04Short">DEC-04: Pending Owner</div></div>
+            <div class="kpi red"><div class="label" data-i18n="execTxLbl">Total Transaksi</div><div class="val" id="repKpiTx">0</div><div class="kpi-pending-note" id="repKpiAvg">—</div></div>
+          </section>
+
+          <div class="card" id="repSubView" hidden>
+            <div class="card-head">
+              <h2 id="repSubViewTitle" style="margin:0;">—</h2>
+              <span class="maturity-pill maturity-proposed" data-i18n="matReadOnly">Hanya Baca (Read-Only)</span>
+            </div>
+            <div id="repSubViewBody"></div>
+          </div>
+
+          <div class="rep-mid-grid" id="repSecSales">
+            <div class="card">
+              <div class="card-head">
+                <h2 data-i18n="repTrendDaily">Tren Penjualan Harian</h2>
+                <span class="maturity-pill maturity-active" id="repTrendBadge">Rp 0</span>
+              </div>
+              <div id="repTrendCombo" class="trend-chart-box"></div>
+            </div>
+            <div class="card">
+              <div class="card-head">
+                <h2 data-i18n="repByCatTitle">Penjualan per Kategori</h2>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th data-i18n="repCatLbl">Kategori</th><th class="num" data-i18n="colValue">Omzet</th><th class="num">%</th></tr></thead>
+                  <tbody id="repCatBody"></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-head">
+                <h2 data-i18n="repDetailTitle">Detail Analitik &amp; Insight</h2>
+              </div>
+              <div id="repInsightBox" class="hint"></div>
+            </div>
+          </div>
+
+          <div class="rep-bot-grid" id="repSecBot">
+            <div class="card">
+              <div class="card-head">
+                <h3 style="margin:0;" data-i18n="repTopTitle">Produk Terlaris (Top 5)</h3>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th data-i18n="colProdName">Barang</th><th class="num" data-i18n="colSold">Terjual</th><th class="num" data-i18n="colValue">Omzet</th></tr></thead>
+                  <tbody id="repTopBody"></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-head">
+                <h3 style="margin:0;" data-i18n="repAnalyticsTitle">Penjualan per Metode Pembayaran</h3>
+              </div>
+              <div id="repPayDonut" class="donut-chart-wrap"></div>
+              <div id="repSalesChart" class="trend-chart-box" style="margin-top:8px;"></div>
+            </div>
+            <div class="card">
+              <div class="card-head">
+                <h3 style="margin:0;" data-i18n="repStoreTitle">Kinerja Toko / Cabang</h3>
+                <span class="maturity-pill maturity-planned">Multi-Branch: Future</span>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th data-i18n="storeNameMock">Toko</th><th class="num" data-i18n="colValue">Omzet</th><th class="num">Tx</th></tr></thead>
+                  <tbody id="repStoreBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" id="repSecStock">
+            <h3 style="margin-top:0;" data-i18n="repLowTitle">Stok Menipis di Rak Kasir (Placeholder — Pending Owner)</h3>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th data-i18n="colProdName">Barang</th><th class="num" data-i18n="locPos">Rak Kasir</th><th class="num" data-i18n="locGud">Gudang Utama</th></tr></thead>
+                <tbody id="repLowBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card" id="repSecAudit">
+            <div class="card-head">
+              <h2 data-i18n="auditTitle">Catatan Aktivitas Lengkap</h2>
+              <div class="filters">
+                <input id="auditSearch" type="search" data-i18n-placeholder="phAuditSearch" placeholder="Cari aktivitas / objek..." />
+                <select id="auditFilter">
+                  <option value="ALL" data-i18n="optAllResults">Semua Hasil</option>
+                  <option value="Berhasil" data-i18n="resSuccess">Berhasil</option>
+                  <option value="Ditolak" data-i18n="resDenied">Ditolak</option>
+                </select>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th data-i18n="colTime">Waktu</th><th data-i18n="colActivity">Aktivitas</th><th data-i18n="colTarget">Objek</th><th data-i18n="colResult">Hasil</th><th data-i18n="colNote">Keterangan</th></tr></thead>
+                <tbody id="auditBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 10. USERS & SETTINGS -->
+        <section class="tab-panel" id="tab-settings">
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-head">
+                <h2 data-i18n="setTitle">Pengaturan Sistem &amp; Isolasi Lokal</h2>
+                <span class="maturity-pill maturity-active" data-i18n="matUiMock">UI Mockup Available</span>
+              </div>
+              <p class="hint" data-i18n="setSub">Aplikasi berjalan secara lokal tanpa sambungan internet dan tidak mengirim data ke server luar.</p>
+              <div class="summary-box">
+                <div class="summary-row"><span data-i18n="setModeLbl">Mode Aplikasi</span><span data-i18n="setModeVal">Simulasi Lokal</span></div>
+                <div class="summary-row"><span data-i18n="setServerLbl">Koneksi Server</span><span data-i18n="setServerVal">Nonaktif</span></div>
+                <div class="summary-row"><span data-i18n="setPayRuleLbl">Aturan Pembayaran</span><span data-i18n="setPayRuleVal">Wajib Lunas Penuh</span></div>
+                <div class="summary-row"><span data-i18n="setLocRuleLbl">Asal Pesanan Ditahan</span><span data-i18n="setLocRuleVal">Satu Area Penyimpanan</span></div>
+                <div class="summary-row"><span data-i18n="setBuildLbl">Identitas Build</span><span>1.6.6-pdf-align (UI Mock Only)</span></div>
+                <div class="summary-row"><span data-i18n="setStorageStatLbl">Status Penyimpanan</span><span id="setStorageStatVal">NORMAL</span></div>
+              </div>
+              <div class="sim-security-note" style="margin-bottom:10px;" data-i18n="simSecSettings">Catatan: Pembatasan peran pada antarmuka ini hanya simulasi visual, bukan pengganti autentikasi, backend, RPC, atau RLS.</div>
+              <button type="button" class="btn danger" id="btnReset2" data-i18n="btnReset">Atur Ulang Data</button>
+            </div>
+            <div class="card">
+              <h2 data-i18n="roleMatrixTitle">Pembagian Peran Pengguna</h2>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th data-i18n="colRole">Peran</th><th data-i18n="colAccess">Hak Akses</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong data-i18n="roleOwnerShort">Pemilik / Pengelola</strong></td><td data-i18n="accOwner">Akses penuh termasuk ubah harga, pulihkan barang rusak, kunci shift, dan atur ulang data.</td></tr>
+                    <tr><td><strong data-i18n="roleAdminShort">Admin / Gudang</strong></td><td data-i18n="accAdmin">Kelola persediaan, pindah stok, penerimaan barang masuk, dan pesanan ditahan.</td></tr>
+                    <tr><td><strong data-i18n="roleCashierShort">Kasir Harian</strong></td><td data-i18n="accCashier">Transaksi kasir, lihat persediaan, dan buat pesanan ditahan.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 data-i18n="maturityTitle">Status Kematangan Modul &amp; Keputusan</h2>
+                <p class="hint" data-i18n="maturitySub">Menunjukkan kesiapan fitur secara transparan. Status simulasi antarmuka berbeda dari implementasi atau verifikasi produksi.</p>
+              </div>
+              <div class="maturity-row">
+                <span class="maturity-pill maturity-active" data-i18n="matActive">Active (Mock)</span>
+                <span class="maturity-pill maturity-proposed" data-i18n="matProposed">Proposed</span>
+                <span class="maturity-pill maturity-planned" data-i18n="matPlanned">Planned</span>
+                <span class="maturity-pill maturity-pending" data-i18n="matPending">Pending Owner</span>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th data-i18n="colMatItem">Modul / Aturan</th><th data-i18n="colMatStage">Tahap</th><th data-i18n="colMatNote">Keterangan</th></tr></thead>
+                <tbody>
+                  <tr><td><strong data-i18n="matRowCore">Persediaan, Pesanan Ditahan, Kasir (POS)</strong></td><td><span class="maturity-pill maturity-active" data-i18n="matUiMock">UI Mockup Available</span></td><td data-i18n="matNoteCore">Tersedia di simulasi lokal; belum terhubung ke server/database.</td></tr>
+                  <tr><td><strong data-i18n="matRowCosting">Rumus Harga Pokok Rata-rata (DEC-04)</strong></td><td><span class="maturity-pill maturity-pending" data-i18n="matPending">Pending Owner</span></td><td data-i18n="matNoteCosting">Menunggu keputusan Owner sebelum dikunci.</td></tr>
+                  <tr><td><strong data-i18n="matRowLoyalty">Program Loyalitas Pelanggan</strong></td><td><span class="maturity-pill maturity-planned" data-i18n="matPlanned">Planned</span></td><td data-i18n="matNotePlanned">Direncanakan untuk tahap pengembangan berikutnya.</td></tr>
+                  <tr><td><strong data-i18n="matRowTax">Konfigurasi Pajak / PPN Otomatis</strong></td><td><span class="maturity-pill maturity-planned" data-i18n="matPlanned">Planned</span></td><td data-i18n="matNoteTax">Belum aktif; menunggu kebijakan perpajakan Owner.</td></tr>
+                  <tr><td><strong data-i18n="matRowVisual">Verifikasi Visual 07, 12, dan 27</strong></td><td><span class="maturity-pill maturity-pending" data-i18n="matPending">Pending Owner</span></td><td data-i18n="matNoteVisual">Verifikasi terhadap dokumen desain utama belum selesai.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 data-i18n="p4Title">Shell Kebijakan Menunggu Keputusan Owner (Fase 4)</h2>
+                <p class="hint" data-i18n="p4Sub">Tampilan nonaktif / read-only sesuai baseline 32 visual. Tidak mengunci rumus atau kebijakan bisnis.</p>
+              </div>
+              <span class="maturity-pill maturity-pending" data-i18n="matPending">Pending Owner</span>
+            </div>
+            <div class="shell-grid">
+              <div class="shell-card"><strong>01 — Tax Management</strong><span class="maturity-pill maturity-pending">TAX-01: Pending Owner</span><p>PPN 11% hanya placeholder; tarif &amp; aturan pajak belum dikunci.</p></div>
+              <div class="shell-card"><strong>03 — Backup &amp; Restore Center</strong><span class="maturity-pill maturity-proposed">DEC-05: Proposed</span><p>Menunggu persetujuan strategi cadangan &amp; pemulihan resmi.</p></div>
+              <div class="shell-card"><strong>19 — Visual RBAC Matrix Grid</strong><span class="maturity-pill maturity-active">UI Simulation Only</span><p>Pembatasan peran lokal bukan pengganti autentikasi / RLS server.</p></div>
+              <div class="shell-card"><strong>22 — Loyalty &amp; Membership</strong><span class="maturity-pill maturity-planned">LOY-01: Planned</span><p>Aturan poin, redeem, dan kedaluwarsa menunggu keputusan Owner.</p></div>
+              <div class="shell-card"><strong>25 — Cost &amp; Inventory Valuation</strong><span class="maturity-pill maturity-pending">DEC-04: Deferred</span><p>Rumus HPP / MWA sengaja tidak dikunci sampai keputusan Owner.</p></div>
+              <div class="shell-card"><strong>29 — Promotion &amp; Campaign</strong><span class="maturity-pill maturity-planned">PRM-01: Planned</span><p>Aturan kuota &amp; stacking promo belum diaktifkan pada MVP.</p></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 data-i18n="p5Title">Blueprint Ruang Lingkup Masa Depan (Fase 5 — Out of MVP)</h2>
+                <p class="hint" data-i18n="p5Sub">Ditampilkan sebagai referensi arsitektur visual saja; tidak aktif dalam build lokal.</p>
+              </div>
+              <span class="maturity-pill maturity-planned">Future Scope</span>
+            </div>
+            <div class="shell-grid">
+              <div class="shell-card future"><strong>05 — Multi-Branch Management</strong><span class="maturity-pill maturity-planned">Future</span><p>Manajemen banyak cabang di luar MVP tunggal.</p></div>
+              <div class="shell-card future"><strong>09 — Hardware &amp; Peripherals</strong><span class="maturity-pill maturity-planned">Future</span><p>Integrasi printer thermal, scanner fisik &amp; timbangan.</p></div>
+              <div class="shell-card future"><strong>10 — Inter-Branch Transfer</strong><span class="maturity-pill maturity-planned">Future</span><p>Mutasi stok antar cabang terdistribusi.</p></div>
+              <div class="shell-card future"><strong>14 — System Health Monitor</strong><span class="maturity-pill maturity-proposed">DEC-06: Proposed</span><p>Pemantauan server / Supabase produksi.</p></div>
+              <div class="shell-card future"><strong>31 — Employee &amp; Workforce HR</strong><span class="maturity-pill maturity-planned">Future</span><p>Jadwal, absensi, dan penggajian staf.</p></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 11. MASTER DATA (Dedicated Advanced Hub — PDF Visual 06) -->
+        <section class="tab-panel" id="tab-master-data">
+          <div class="rep-header">
+            <div>
+              <h2 style="margin:0 0 2px;font-size:20px;" data-i18n="grpMaster">Master Data</h2>
+              <p class="hint" style="margin:0;" data-i18n="mdSub">Pusat referensi katalog produk, kategori, satuan, daftar harga, dan area penyimpanan.</p>
+            </div>
+            <div class="filters">
+              <button type="button" class="btn primary" id="btnMdAddProd" data-i18n="btnAddProd">+ Tambah Barang Baru</button>
+            </div>
+          </div>
+
+          <section class="rep-kpi-grid">
+            <div class="kpi cyan"><div class="label" data-i18n="kpiTotalSku">Total Produk (SKU)</div><div class="val" id="mdKpiSku">0</div></div>
+            <div class="kpi green"><div class="label" data-i18n="repCatLbl">Total Kategori</div><div class="val" id="mdKpiCat">0</div></div>
+            <div class="kpi rep-kpi-lav"><div class="label" data-i18n="colUnit">Total Satuan</div><div class="val" id="mdKpiUnit">0</div></div>
+            <div class="kpi amber"><div class="label" data-i18n="mdKpiNoImg">Produk Tanpa Foto</div><div class="val" id="mdKpiNoImg">0</div></div>
+          </section>
+
+          <div class="rep-subtabs" id="mdSubtabs" role="tablist" aria-label="Master data tabs">
+            <button type="button" class="rep-subtab active" data-md-sub="catalog" data-i18n="mdTabCatalog">Katalog Produk</button>
+            <button type="button" class="rep-subtab" data-md-sub="categories" data-i18n="mdTabCat">Kategori</button>
+            <button type="button" class="rep-subtab" data-md-sub="units" data-i18n="mdTabUnit">Satuan (Unit)</button>
+            <button type="button" class="rep-subtab" data-md-sub="prices" data-i18n="mdTabPrice">Daftar Harga</button>
+            <button type="button" class="rep-subtab" data-md-sub="areas" data-i18n="mdTabArea">Area Penyimpanan</button>
+          </div>
+
+          <div class="card" id="mdCatalogCard">
+            <div class="card-head">
+              <div class="filters">
+                <input id="mdSearch" type="search" data-i18n-placeholder="phSearchProd" placeholder="Cari kode atau nama barang..." />
+                <select id="mdCatFilter">
+                  <option value="ALL" data-i18n="catAll">Semua Produk</option>
+                  <option value="STAPLES" data-i18n="catStaples">Bahan Pokok</option>
+                  <option value="DRINKS" data-i18n="catDrinks">Minuman</option>
+                  <option value="CARE" data-i18n="catCare">Kebersihan &amp; Rumah</option>
+                  <option value="BUNDLE" data-i18n="catBundle">Paket / Bundle</option>
+                  <option value="OTHER" data-i18n="catOther">Lainnya</option>
+                  <option value="QRN" data-i18n="catQrn">Rusak / Terkunci</option>
+                </select>
+              </div>
+              <div class="view-seg" role="group" aria-label="Catalog view">
+                <button type="button" class="view-seg-btn active" id="mdViewGrid" data-md-layout="grid">Grid</button>
+                <button type="button" class="view-seg-btn" id="mdViewList" data-md-layout="list">List</button>
+              </div>
+            </div>
+            <div id="mdCatalogBody"></div>
+          </div>
+
+          <div class="card" id="mdSubCard" hidden>
+            <div class="card-head">
+              <h3 id="mdSubTitle" style="margin:0;">—</h3>
+              <span class="maturity-pill maturity-pending" id="mdSubBadge" hidden data-i18n="matDec04Short">DEC-04: Pending Owner</span>
+            </div>
+            <div id="mdSubBody"></div>
+          </div>
+        </section>
+
+        <!-- ==================== POS WORKSPACE ==================== -->
+
+        <!-- POS 1. CHECKOUT (PDF 3-Column Layout: Kategori | Katalog | Keranjang) -->
+        <section class="tab-panel" id="tab-pos-checkout">
+          <div class="pos-lease-banner" id="posLeaseBanner" hidden role="status">
+            <span data-i18n="posLeaseWarn">Jendela kasir lain sedang terbuka. Koordinasi tulis bersifat best-effort pada penyimpanan lokal (bukan transaksi atomik database).</span>
+          </div>
+          <div class="view-switch-bar pos-view-bar">
+            <div class="view-seg" role="tablist" aria-label="POS layout view">
+              <button type="button" class="view-seg-btn active" id="posViewStd" data-pos-view="standard" aria-pressed="true"><span data-i18n="posViewStd">Tampilan Standar</span></button>
+              <button type="button" class="view-seg-btn" id="posViewCompact" data-pos-view="compact" aria-pressed="false"><span data-i18n="posViewCompact">Tampilan Kompak</span></button>
+            </div>
+            <span class="maturity-pill maturity-active" id="posSyncHint" data-i18n="posSyncBadge">Sinkronisasi lokal aktif (best-effort)</span>
+          </div>
+          <div class="pos-grid-3">
+            <aside class="card pos-cat-panel">
+              <h3 style="margin-bottom:8px;" data-i18n="posCatTitle">Kategori Produk</h3>
+              <div id="posCatList" class="pos-cat-list"></div>
+            </aside>
+
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h2 data-i18n="posCatalogTitle">Katalog Barang (Rak Kasir)</h2>
+                  <p class="hint" data-i18n="posCatalogSub">Pindai kode batang atau klik kartu barang. Barang rusak terkunci otomatis.</p>
+                </div>
+                <div class="filters">
+                  <input id="posSearch" type="search" data-i18n-placeholder="phBarcode" placeholder="Pindai barcode / cari barang (Enter)..." />
+                  <select id="posFilter">
+                    <option value="ALL" data-i18n="optAllStatus">Semua Status Barang</option>
+                    <option value="SELLABLE" data-i18n="lblSellable">Siap Jual</option>
+                    <option value="BUNDLE" data-i18n="lblBundle">Paket</option>
+                    <option value="QUARANTINE" data-i18n="lblQuarantine">Rusak / Dipisahkan</option>
+                  </select>
+                </div>
+              </div>
+              <div class="catalog-grid" id="posCatalog"></div>
+            </div>
+
+            <div class="card cart-panel" id="cartPanel">
+              <div class="card-head">
+                <h2 data-i18n="cartTitle">Keranjang Belanja</h2>
+                <button type="button" class="btn sm danger" id="btnClearCart" data-i18n="btnClear">Kosongkan</button>
+              </div>
+              <label><span data-i18n="lblSelectCustomer">Pelanggan</span>
+                <select id="posCustomer"></select>
+              </label>
+              <div class="cart-items" id="cartItems"></div>
+
+              <div class="grid-2" style="gap:8px;">
+                <label><span data-i18n="lblDiscType">Jenis Diskon</span>
+                  <select id="posDiscType">
+                    <option value="NONE" data-i18n="discNone">Tanpa Diskon</option>
+                    <option value="NOMINAL" data-i18n="discNom">Nominal (Rp)</option>
+                    <option value="PERCENT" data-i18n="discPct">Persen (%)</option>
+                  </select>
+                </label>
+                <label><span data-i18n="lblDiscVal">Nilai Diskon</span>
+                  <input id="posDiscVal" type="number" min="0" value="0" />
+                </label>
+              </div>
+
+              <div class="summary-box">
+                <div class="summary-row"><span data-i18n="sumSubtotal">Subtotal</span><span id="cartSubtotal">Rp 0</span></div>
+                <div class="summary-row"><span data-i18n="sumDiscount">Diskon</span><span id="cartDiscount">Rp 0</span></div>
+                <div class="summary-row placeholder"><span data-i18n="sumTaxPlaceholder">Pajak / PPN 11% (Placeholder — Pending Owner)</span><span id="cartTaxPlaceholder">—</span></div>
+                <div class="summary-row total"><span data-i18n="sumTotal">Total Tagihan</span><span id="cartGrandTotal">Rp 0</span></div>
+              </div>
+
+              <div class="pay-pills" id="posPayPills" role="group" aria-label="Payment method">
+                <button type="button" class="pay-pill active" data-pay-method="CASH" data-i18n="payCash">Tunai</button>
+                <button type="button" class="pay-pill" data-pay-method="QRIS">QRIS</button>
+                <button type="button" class="pay-pill" data-pay-method="TRANSFER" data-i18n="payTransfer">Transfer</button>
+                <button type="button" class="pay-pill" data-pay-method="CARD" data-i18n="payCard">Kartu</button>
+                <button type="button" class="pay-pill" data-pay-method="EWALLET" data-i18n="payEwallet">Dompet</button>
+              </div>
+              <label><span data-i18n="lblPayMethod">Cara Pembayaran</span>
+                <select id="posMethod">
+                  <option value="CASH" data-i18n="payCash">Tunai</option>
+                  <option value="QRIS">QRIS</option>
+                  <option value="CARD" data-i18n="payCard">Kartu</option>
+                  <option value="TRANSFER" data-i18n="payTransfer">Transfer Bank</option>
+                  <option value="EWALLET" data-i18n="payEwallet">Dompet Digital</option>
+                  <option value="CREDIT" disabled data-i18n="payCreditDisabled">Kasbon / Kredit (Nonaktif)</option>
+                </select>
+              </label>
+              <div class="credit-note" data-i18n="creditNote">Pembayaran harus lunas penuh. Penjualan kredit tidak diaktifkan.</div>
+
+              <label><span data-i18n="lblCashIn">Uang Diterima (Rp)</span>
+                <input id="posCashIn" type="number" min="0" step="500" />
+              </label>
+              <div class="summary-box">
+                <div class="summary-row" id="changeRow"><span data-i18n="sumChange">Kembalian</span><span id="posChange">Rp 0</span></div>
+              </div>
+              <button type="button" class="btn primary lg" id="btnCheckout"><span data-i18n="btnCheckout">Selesaikan Pembayaran &amp; Cetak Struk</span> <span class="btn-kbd">F12</span></button>
+              <pre class="log" id="posLog"></pre>
+            </div>
+          </div>
+          <div class="mobile-pos-cart-bar" id="mobilePosCartBar">
+            <div><strong id="mCartCount">0</strong> <span data-i18n="mCartItems">item</span> • <span id="mCartTotal">Rp 0</span></div>
+            <button type="button" class="btn sm primary" id="btnJumpCart" data-i18n="mJumpCart">Lihat Keranjang</button>
+          </div>
+        </section>
+
+        <!-- POS 2. SHIFT CLOSE -->
+        <section class="tab-panel" id="tab-pos-shift">
+          <div class="grid-2">
+            <div class="card">
+              <h2 data-i18n="shiftTitle">Sesi Kasir &amp; Tutup Shift</h2>
+              <p class="hint" data-i18n="shiftSub">Selisih kas dicatat sebagai pemeriksaan dan tidak mengubah saldo secara otomatis.</p>
+              <label><span data-i18n="lblOpeningFloat">Modal Awal Laci Kasir (Rp)</span>
+                <input id="shiftOpening" type="number" min="0" step="1000" value="500000" />
+              </label>
+              <div class="summary-box">
+                <div class="summary-row"><span data-i18n="shCashSales">Penjualan Tunai</span><span id="shCashSales">Rp 0</span></div>
+                <div class="summary-row"><span data-i18n="shNonCashSales">Penjualan Non-Tunai</span><span id="shNonCashSales">Rp 0</span></div>
+                <div class="summary-row"><span data-i18n="shCashRefund">Retur Tunai</span><span id="shCashRefund">Rp 0</span></div>
+                <div class="summary-row total"><span data-i18n="shExpected">Perkiraan Uang di Laci</span><span id="shExpected">Rp 0</span></div>
+              </div>
+              <label><span data-i18n="lblCounted">Uang Fisik Dihitung Kasir (Rp)</span>
+                <input id="shiftCounted" type="number" min="0" step="500" />
+              </label>
+              <div class="summary-box">
+                <div class="summary-row" id="shDiffRow"><span data-i18n="shDiffLbl">Selisih Kas</span><span id="shDiff">Rp 0</span></div>
+              </div>
+              <button type="button" class="btn primary lg" id="btnCloseShift" data-i18n="btnCloseShift">Kunci Rekap Shift</button>
+              <div class="hint" id="shRoleNote" style="color:var(--amber);margin-top:7px;"></div>
+            </div>
+            <div class="card">
+              <h2 data-i18n="shiftHistTitle">Riwayat Tutup Kasir</h2>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th data-i18n="colTime">Waktu</th><th data-i18n="colRole">Peran</th><th class="num" data-i18n="shExpected">Perkiraan</th><th class="num" data-i18n="lblCounted">Dihitung</th><th class="num" data-i18n="shDiffLbl">Selisih</th></tr></thead>
+                  <tbody id="shiftHistBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- POS 3. HISTORY & RETURNS -->
+        <section class="tab-panel" id="tab-pos-history">
+          <div class="card">
+            <div class="card-head">
+              <h2 data-i18n="histTitle">Riwayat Transaksi &amp; Retur Penjualan</h2>
+              <div class="filters">
+                <input id="histSearch" type="search" data-i18n-placeholder="phHistSearch" placeholder="Cari nota / pelanggan..." />
+                <select id="histMethod">
+                  <option value="ALL" data-i18n="optAllMethods">Semua Metode</option>
+                  <option value="CASH" data-i18n="payCash">Tunai</option>
+                  <option value="QRIS">QRIS</option>
+                  <option value="CARD" data-i18n="payCard">Kartu</option>
+                  <option value="TRANSFER" data-i18n="payTransfer">Transfer Bank</option>
+                  <option value="EWALLET" data-i18n="payEwallet">Dompet Digital</option>
+                </select>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th data-i18n="colReceiptNo">No. Nota</th><th data-i18n="colCustomer">Pelanggan</th><th data-i18n="colPayment">Pembayaran</th><th data-i18n="colStatus">Status</th><th class="num" data-i18n="colNetTotal">Total Bersih</th><th data-i18n="colAction">Tindakan</th></tr></thead>
+                <tbody id="posHistoryBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODALS -->
+  <div class="modal-backdrop" id="receiveModal">
+    <div class="modal modal-wide">
+      <div class="card-head">
+        <h3 style="margin:0;" data-i18n="rcvTitle">Terima Barang Masuk dari Pemasok</h3>
+        <button type="button" class="btn sm" id="btnRecNewProd" data-i18n="btnAddProd">+ Tambah Barang Baru</button>
+      </div>
+      <div class="grid-2">
+        <label><span data-i18n="lblProduct">Pilih Barang *</span><select id="rcvSku"></select></label>
+        <label><span data-i18n="lblToArea">Area Tujuan *</span>
+          <select id="rcvLoc">
+            <option value="GUD-A1" data-i18n="locGud">Gudang Utama</option>
+            <option value="POS-A1" data-i18n="locPos">Rak Kasir</option>
+          </select>
+        </label>
+        <label><span data-i18n="colSupplier">Nama Pemasok *</span><input id="rcvSupplier" type="text" /></label>
+        <label><span data-i18n="colDocNo">No. Surat Jalan / Faktur</span><input id="rcvDocNo" type="text" /></label>
+        <label><span data-i18n="lblQty">Jumlah Masuk *</span><input id="rcvQty" type="number" min="1" value="10" /></label>
+        <label><span data-i18n="colCost">Harga Modal Satuan (Rp) *</span><input id="rcvCost" type="number" min="0" step="100" /></label>
+      </div>
+      <pre class="log" id="rcvLog" style="margin-bottom:10px;"></pre>
+      <div class="filters" style="justify-content:flex-end;">
+        <button type="button" class="btn" id="btnRcvCancel" data-i18n="btnCancel">Batal</button>
+        <button type="button" class="btn primary" id="btnRcvSave" data-i18n="btnSave">Simpan</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="returnModal">
+    <div class="modal modal-wide">
+      <h3 id="retTitle"></h3>
+      <div id="retItemsBox" style="display:grid;gap:8px;margin:10px 0;"></div>
+      <div class="grid-2">
+        <label><span data-i18n="lblRetCond">Kondisi Barang</span>
+          <select id="retCondition">
+            <option value="GOOD" data-i18n="retGood">Baik (kembali ke Rak Kasir)</option>
+            <option value="DAMAGED" data-i18n="retDamaged">Rusak (masuk Area Barang Rusak)</option>
+          </select>
+        </label>
+        <label><span data-i18n="lblRefundMethod">Pengembalian Dana</span>
+          <select id="retMethod">
+            <option value="CASH" data-i18n="payCash">Tunai</option>
+            <option value="TRANSFER" data-i18n="payTransfer">Transfer Bank</option>
+          </select>
+        </label>
+      </div>
+      <label><span data-i18n="lblRetReason">Alasan Retur *</span><input id="retReason" type="text" /></label>
+      <pre class="log" id="retLog" style="margin-bottom:10px;"></pre>
+      <div class="filters" style="justify-content:flex-end;">
+        <button type="button" class="btn" id="btnRetCancel" data-i18n="btnCancel">Batal</button>
+        <button type="button" class="btn danger" id="btnRetSave" data-i18n="btnProcessRet">Proses Retur</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="productModal">
+    <div class="modal modal-wide">
+      <h3 id="pmTitle"></h3>
+      <div class="grid-2">
+        <label><span data-i18n="colSku">Kode Barang *</span><input id="pmSku" type="text" /></label>
+        <label><span data-i18n="colStatus">Status Barang</span>
+          <select id="pmBucket">
+            <option value="SELLABLE" data-i18n="lblSellable">Siap Jual</option>
+            <option value="BUNDLE" data-i18n="lblBundle">Paket</option>
+          </select>
+        </label>
+        <label><span data-i18n="colProdName">Nama Barang *</span><input id="pmName" type="text" /></label>
+        <label><span data-i18n="repCatLbl">Kategori *</span>
+          <select id="pmCategory">
+            <option value="STAPLES" data-i18n="catStaples">Bahan Pokok</option>
+            <option value="DRINKS" data-i18n="catDrinks">Minuman</option>
+            <option value="CARE" data-i18n="catCare">Kebersihan &amp; Rumah</option>
+            <option value="BUNDLE" data-i18n="catBundle">Paket / Bundle</option>
+            <option value="OTHER" data-i18n="catOther">Lainnya</option>
+          </select>
+        </label>
+        <label><span data-i18n="lblBrand">Merek (Opsional)</span><input id="pmBrand" type="text" /></label>
+        <label><span data-i18n="colUnit">Satuan *</span>
+          <select id="pmUnit">
+            <option value="Pcs">Pcs</option>
+            <option value="Pack">Pack</option>
+            <option value="Dus">Dus</option>
+            <option value="Kg">Kg</option>
+            <option value="Gram">Gram</option>
+            <option value="Liter">Liter</option>
+            <option value="Botol">Botol</option>
+            <option value="Pouch">Pouch</option>
+            <option value="Sak">Sak</option>
+            <option value="Kaleng">Kaleng</option>
+            <option value="Box">Box</option>
+            <option value="Renteng">Renteng</option>
+            <option value="Lusin">Lusin</option>
+          </select>
+        </label>
+        <label style="grid-column:1 / -1;"><span data-i18n="lblSellPrice">Harga Jual Satuan (Rp) *</span><input id="pmPrice" type="number" min="0" step="100" placeholder="Contoh: 15000" /></label>
+      </div>
+      <div class="grid-2" id="pmInitStockRow">
+        <label><span data-i18n="lblInitPos">Stok Awal Rak Kasir</span><input id="pmQtyPos" type="number" min="0" value="5" /></label>
+        <label><span data-i18n="lblInitGud">Stok Awal Gudang Utama</span><input id="pmQtyGud" type="number" min="0" value="20" /></label>
+      </div>
+      <div class="pm-image-row">
+        <div class="pm-preview" id="pmPreview"></div>
+        <div style="flex:1;min-width:180px;">
+          <label><span data-i18n="lblImage">Gambar / Foto Barang</span><input id="pmFile" type="file" accept="image/*" /></label>
+          <button type="button" class="btn sm danger" id="btnRemoveImg" data-i18n="btnRemoveImg">Hapus Gambar</button>
+        </div>
+      </div>
+      <pre class="log" id="pmLog" style="margin-bottom:10px;"></pre>
+      <div class="filters" style="justify-content:flex-end;">
+        <button type="button" class="btn" id="btnPmCancel" data-i18n="btnCancel">Batal</button>
+        <button type="button" class="btn primary" id="btnPmSave" data-i18n="btnSave">Simpan</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="purchaseReturnModal" role="dialog" aria-modal="true" aria-labelledby="prModalTitle">
+    <div class="modal modal-wide">
+      <div class="card-head">
+        <h3 id="prModalTitle" style="margin:0;" data-i18n="prModalTitle">Catat Referensi Retur Pembelian</h3>
+        <span class="maturity-pill maturity-pending" data-i18n="matDec04Short">DEC-04: Pending Owner</span>
+      </div>
+      <div class="sim-security-note" style="margin-bottom:10px;" data-i18n="prImpactNotice">Catatan simulasi lokal saja: tidak mengubah stok, Keuangan, HPP, atau valuasi persediaan. Status "RECORDED" bukan persetujuan atau eksekusi retur bisnis.</div>
+      <div class="grid-2">
+        <label><span data-i18n="lblSourceRcvReq">Dokumen Penerimaan Asal *</span><select id="prSourceRcv"></select></label>
+        <label><span data-i18n="lblPrStatus">Status Catatan</span>
+          <select id="prStatus">
+            <option value="DRAFT" data-i18n="prStatusDraft">DRAFT (Draf Awal)</option>
+            <option value="RECORDED" data-i18n="prStatusRecorded">RECORDED (Tercatat di UI Mock)</option>
+          </select>
+        </label>
+        <label><span data-i18n="lblProductReq">Barang *</span><select id="prSku"></select></label>
+        <label><span data-i18n="lblPrQtyReq">Jumlah Retur Referensi *</span><input id="prQty" type="number" min="1" step="1" value="1" /></label>
+      </div>
+      <label><span data-i18n="lblPrNote">Catatan / Alasan (Opsional)</span><input id="prNote" type="text" data-i18n-placeholder="phPrNote" placeholder="Contoh: Kemasan rusak saat pengiriman pemasok" /></label>
+      <pre class="log" id="prLog" style="margin-bottom:10px;"></pre>
+      <div class="filters" style="justify-content:flex-end;">
+        <button type="button" class="btn" id="btnPrCancel" data-i18n="btnCancel">Batal</button>
+        <button type="button" class="btn primary" id="btnPrSave" data-i18n="btnPrSave">Simpan Referensi</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="receiptModal">
+    <div class="modal">
+      <h3 data-i18n="receiptTitle">Pratinjau Struk Pembayaran</h3>
+      <div class="receipt" id="receiptBox"></div>
+      <div class="filters" style="justify-content:flex-end;">
+        <button type="button" class="btn" id="btnPrintReceipt" data-i18n="btnPrint">Cetak Struk</button>
+        <button type="button" class="btn primary" id="btnCloseReceipt" data-i18n="btnClose">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MOBILE BOTTOM NAVIGATION -->
+  <nav class="mobile-bottom-nav" id="mobileBottomNav" aria-label="Mobile navigation">
+    <button type="button" class="m-nav-btn" data-mobile-go="dashboard">
+      <svg class="m-nav-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
+      <span data-i18n="mNavHome">Beranda</span>
+    </button>
+    <button type="button" class="m-nav-btn" data-mobile-go="inventory">
+      <svg class="m-nav-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>
+      <span data-i18n="mNavStock">Stok</span>
+    </button>
+    <button type="button" class="m-nav-btn" data-mobile-go="pos-checkout">
+      <svg class="m-nav-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/><path d="M3 4h2l2.4 11h10.6l2-7.5H6.2"/></svg>
+      <span data-i18n="mNavPos">Kasir</span>
+    </button>
+    <button type="button" class="m-nav-btn" id="btnOpenLauncher" aria-expanded="false" aria-controls="moduleLauncher">
+      <svg class="m-nav-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg>
+      <span data-i18n="mNavMore">Menu</span>
+    </button>
+  </nav>
+
+  <!-- OVERLAY: MOBILE MODULE LAUNCHER (BOTTOM SHEET) -->
+  <div class="bottom-sheet-backdrop" id="moduleLauncher" role="dialog" aria-modal="true" aria-labelledby="launcherTitle">
+    <div class="bottom-sheet">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="card-head" style="margin-bottom:8px;">
+        <h3 id="launcherTitle" style="margin:0;" data-i18n="launcherTitle">Semua Modul NEXORA</h3>
+        <button type="button" class="btn sm" id="btnCloseLauncher" data-i18n="btnClose">Tutup</button>
+      </div>
+      <input type="search" id="launcherSearch" style="width:100%;" data-i18n-placeholder="phSearchModule" placeholder="Cari modul atau menu..." />
+      <div class="launcher-grid" id="launcherGrid"></div>
+    </div>
+  </div>
+
+  <!-- OVERLAY: NOTIFICATION PANEL -->
+  <div class="popover-panel" id="notifPanel" role="dialog" aria-labelledby="notifTitle">
+    <div class="card-head" style="margin-bottom:8px;">
+      <h3 id="notifTitle" style="margin:0;" data-i18n="notifTitle">Notifikasi &amp; Ringkasan</h3>
+      <div class="filters" style="gap:5px;">
+        <button type="button" class="btn sm" id="btnNotifReadAll" data-i18n="btnMarkRead">Tandai Dibaca</button>
+        <button type="button" class="btn sm" id="btnCloseNotif" data-i18n="btnClose">Tutup</button>
+      </div>
+    </div>
+    <div class="notif-filters" id="notifFilters">
+      <button type="button" class="notif-chip active" data-notif-cat="ALL" data-i18n="catAllShort">Semua</button>
+      <button type="button" class="notif-chip" data-notif-cat="STOCK" data-i18n="catStock">Stok</button>
+      <button type="button" class="notif-chip" data-notif-cat="ORDER" data-i18n="catOrder">Pesanan</button>
+      <button type="button" class="notif-chip" data-notif-cat="SYSTEM" data-i18n="catSystem">Sistem</button>
+    </div>
+    <div id="notifList"></div>
+  </div>
+
+  <!-- OVERLAY: COMMAND LAUNCHER (CTRL+K) -->
+  <div class="cmd-backdrop" id="cmdLauncher" role="dialog" aria-modal="true" aria-labelledby="cmdTitle">
+    <div class="cmd-box">
+      <div class="cmd-input-wrap">
+        <div class="card-head" style="margin-bottom:6px;">
+          <strong id="cmdTitle" style="font-size:13px;" data-i18n="cmdTitle">Pencarian Cepat &amp; Perintah (Simulasi Lokal)</strong>
+          <button type="button" class="btn sm" id="btnCloseCmd" data-i18n="btnClose">Tutup</button>
+        </div>
+        <input type="search" id="cmdInput" data-i18n-placeholder="phCmdSearch" placeholder="Ketik nama menu, kode barang, atau tindakan..." />
+        <div class="cmd-tabs" id="cmdTabs" role="tablist" aria-label="Search categories">
+          <button type="button" class="notif-chip active" data-cmd-tab="ALL" data-i18n="catAllShort">Semua</button>
+          <button type="button" class="notif-chip" data-cmd-tab="MOD" data-i18n="cmdGrpMod">Modul</button>
+          <button type="button" class="notif-chip" data-cmd-tab="SKU" data-i18n="cmdGrpSku">Produk</button>
+          <button type="button" class="notif-chip" data-cmd-tab="SALE" data-i18n="cmdGrpSale">Transaksi</button>
+          <button type="button" class="notif-chip" data-cmd-tab="CUST" data-i18n="cmdGrpCust">Pelanggan</button>
+        </div>
+        <div class="cmd-recent" id="cmdRecent"></div>
+      </div>
+      <div class="cmd-list" id="cmdList"></div>
+    </div>
+  </div>
+
+  <!-- OVERLAY: CONTEXTUAL DRAWER HOST -->
+  <div class="drawer-backdrop" id="contextDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="drawer-panel">
+      <div class="card-head" style="margin-bottom:4px;">
+        <h3 id="drawerTitle" style="margin:0;" data-i18n="drawerTitle">Panel Detail</h3>
+        <button type="button" class="btn sm" id="btnCloseDrawer" data-i18n="btnClose">Tutup</button>
+      </div>
+      <div id="contextDrawerBody" class="hint"></div>
+    </div>
+  </div>
+
+  <!-- OVERLAY: GENERIC POPOVER HOST -->
+  <div class="popover-panel" id="popoverHost" role="dialog" aria-hidden="true"></div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="seed.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
