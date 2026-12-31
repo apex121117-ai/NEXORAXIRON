@@ -770,6 +770,13 @@
             <div class="kpi cyan"><div class="label" data-i18n="finAccBank">Bank / QRIS / Non-Tunai (Simulasi)</div><div class="val" id="finAccBank">Rp 0</div></div>
             <div class="kpi amber"><div class="label" data-i18n="finAccTax">Pajak / PPN 11% (Placeholder)</div><div class="val kpi-val-pending">Pending</div><div class="kpi-pending-note" data-i18n="matTaxPending">Pajak / PPN: Pending Owner</div></div>
           </div>
+          <div class="card">
+            <div class="card-head">
+              <h3 style="margin:0;" data-i18n="finDonutTitle">Komposisi Arus Kas (Simulasi Lokal)</h3>
+              <span class="maturity-pill maturity-proposed" data-i18n="matReadOnly">Hanya Baca (Read-Only)</span>
+            </div>
+            <div id="finFlowDonut" class="donut-chart-wrap"></div>
+          </div>
           <div class="grid-2">
             <div class="card">
               <h2 data-i18n="expAddTitle">Catat Biaya Operasional</h2>
@@ -1004,7 +1011,12 @@
                 <div class="summary-row"><span data-i18n="setStorageStatLbl">Status Penyimpanan</span><span id="setStorageStatVal">NORMAL</span></div>
               </div>
               <div class="sim-security-note" style="margin-bottom:10px;" data-i18n="simSecSettings">Catatan: Pembatasan peran pada antarmuka ini hanya simulasi visual, bukan pengganti autentikasi, backend, RPC, atau RLS.</div>
-              <button type="button" class="btn danger" id="btnReset2" data-i18n="btnReset">Atur Ulang Data</button>
+              <div class="filters">
+                <button type="button" class="btn primary sm" id="btnExportJson" data-i18n="btnExportJson">Ekspor Data (JSON)</button>
+                <button type="button" class="btn sm" id="btnImportJson" data-i18n="btnImportJson">Impor Data (JSON)</button>
+                <input type="file" id="importJsonFile" accept="application/json,.json" hidden />
+                <button type="button" class="btn danger sm" id="btnReset2" data-i18n="btnReset">Atur Ulang Data</button>
+              </div>
             </div>
             <div class="card">
               <h2 data-i18n="roleMatrixTitle">Pembagian Peran Pengguna</h2>

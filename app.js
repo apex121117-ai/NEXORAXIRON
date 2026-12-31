@@ -170,6 +170,9 @@
       mdTabCatalog: "Katalog Produk", mdTabCat: "Kategori", mdTabUnit: "Satuan (Unit)", mdTabPrice: "Daftar Harga", mdTabArea: "Area Penyimpanan",
       lblSellPrice: "Harga Jual Satuan (Rp) *",
       trHistTitle: "Riwayat Pemindahan Barang",
+      finDonutTitle: "Komposisi Arus Kas (Simulasi Lokal)",
+      btnExportJson: "Ekspor Data (JSON)",
+      btnImportJson: "Impor Data (JSON)",
       lblDueShort: "Batas Waktu",
       noteResDecRules: "DEC-01: 1 area asal • DEC-02: wajib lunas penuh • DEC-03: bayar terlambat masuk rekonsiliasi.",
       noteLoyPending: "LOY-01 (Program Loyalitas): Direncanakan / Menunggu Keputusan Owner.",
@@ -484,6 +487,9 @@
       mdTabCatalog: "Product Catalog", mdTabCat: "Categories", mdTabUnit: "Units", mdTabPrice: "Price List", mdTabArea: "Storage Areas",
       lblSellPrice: "Selling Price per Unit (Rp) *",
       trHistTitle: "Stock Transfer History",
+      finDonutTitle: "Cash Flow Composition (Local Mock)",
+      btnExportJson: "Export Data (JSON)",
+      btnImportJson: "Import Data (JSON)",
       lblDueShort: "Due",
       noteResDecRules: "DEC-01: single source location • DEC-02: full payment required • DEC-03: late payment goes to reconciliation.",
       noteLoyPending: "LOY-01 (Loyalty Program): Planned / Pending Owner Decision.",
@@ -1876,6 +1882,28 @@
       finCashEl.textContent = "Rp " + fmt(cSales);
       finBankEl.textContent = "Rp " + fmt(ncSales);
     }
+    const finDonut = document.getElementById("finFlowDonut");
+    if (finDonut) {
+      const fMeta = [
+        [t("finCashIn"), Math.max(0, netSales), "#059669"],
+        [t("finPurchase"), Math.max(0, purchaseSpend), "#D97706"],
+        [t("finExpense"), Math.max(0, expTotal), "#DC2626"]
+      ];
+      const fTot = fMeta.reduce((a, x) => a + x[1], 0);
+      const fDen = Math.max(1, fTot), R = 42, C = 2 * Math.PI * R; let fOff = 0;
+      const segs = fMeta.map(([lbl, val, col]) => {
+        const len = (val / fDen) * C;
+        const svg = val > 0 ? `<circle cx="56" cy="56" r="${R}" fill="none" stroke="${col}" stroke-width="15" stroke-dasharray="${len.toFixed(2)} ${C.toFixed(2)}" stroke-dashoffset="${(-fOff).toFixed(2)}"/>` : "";
+        fOff += len;
+        return { lbl, val, col, svg };
+      });
+      finDonut.innerHTML = `<svg width="112" height="112" viewBox="0 0 112 112" role="img" aria-label="Cash flow composition">
+        <circle cx="56" cy="56" r="${R}" fill="none" stroke="#E9EEF5" stroke-width="15"/>
+        <g transform="rotate(-90 56 56)">${segs.map((s) => s.svg).join("")}</g>
+        <text x="56" y="59" text-anchor="middle" font-size="10" font-weight="700" fill="#172B4D">${fTot > 0 ? "Rp " + fmt(fTot) : "Rp 0"}</text>
+      </svg>
+      <div class="donut-legend">${segs.map((s) => `<div class="donut-legend-row"><span><span class="donut-swatch" style="background:${s.col}"></span>${escapeHtml(s.lbl)}</span><strong>Rp ${fmt(s.val)}</strong></div>`).join("")}</div>`;
+    }
 
     // Phase 3: Reports Payment Analytics Bar SVG (Visual 23)
     const repChart = document.getElementById("repSalesChart");
@@ -2649,6 +2677,50 @@
   };
   document.getElementById("btnReset").onclick = doReset;
   document.getElementById("btnReset2").onclick = doReset;
+
+  // Export / Import Mock Data JSON (for easy multi-PC handover while offline)
+  document.getElementById("btnExportJson")?.addEventListener("click", () => {
+    const raw = JSON.stringify(state, null, 2);
+    const blob = new Blob([raw], { type: "application/json;charset=utf-8;" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `nexora_mock_backup_${localDateKey(new Date())}.json`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    toast(t("btnExportJson"));
+  });
+  document.getElementById("btnImportJson")?.addEventListener("click", () => {
+    document.getElementById("importJsonFile")?.click();
+  });
+  document.getElementById("importJsonFile")?.addEventListener("change", (e) => {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (!file) return;
+    if (!confirm(state.lang === "en" ? "Import this JSON backup and replace current local mock data?" : "Impor file JSON ini dan ganti data simulasi lokal saat ini?")) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(String(reader.result || ""));
+        if (!validateStatePayload(parsed)) {
+          toast(state.lang === "en" ? "Invalid NEXORA JSON backup." : "Format file JSON NEXORA tidak valid.");
+          return;
+        }
+        const ok = attemptStorageRecovery(parsed, `Impor JSON manual (${file.name})`);
+        if (ok) {
+          syncCategoryAndUnitSelects();
+          applyRolePermissions();
+          renderAll();
+          renderMasterData();
+          toast(state.lang === "en" ? "Mock data imported successfully." : "Data simulasi berhasil diimpor.");
+        } else {
+          toast(t("msgRecoveryFail"));
+        }
+      } catch (_) {
+        toast(state.lang === "en" ? "Failed to read JSON file." : "Gagal membaca file JSON.");
+      }
+    };
+    reader.readAsText(file);
+  });
 
   // ==================== CP-02 RESPONSIVE SHELL & OVERLAYS ====================
   let lastFocusedTrigger = null;

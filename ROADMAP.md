@@ -49,7 +49,7 @@
 ### A. Visual Alignment (PDF Reference)
 - [ ] **Phase 4 — Policy-Gated Screens (`01, 03, 19, 22, 25, 29`):** Currently read-only shell cards inside `Pengaturan Sistem` (Tax, Backup & Restore, RBAC Matrix, Loyalty, Costing & Valuation, Promotions/Campaign)
 - [ ] **Phase 5 — Future Scope Blueprints (`05, 09, 10, 14, 31`):** Currently blueprint cards inside `Pengaturan Sistem` (Multi-Branch, Hardware/Peripherals, Inter-Branch Transfer, System Health, HR/Workforce)
-- [ ] Optional polish: Add Cash Flow Donut chart to **Keuangan & Kas** (`#tab-finance`)
+- [x] Added Cash Flow Donut chart to **Keuangan & Kas** (`#tab-finance`)
 
 ### B. Owner Business Decisions (`PENDING / DEFERRED`)
 - [ ] `DEC-04` — Detailed MWA / HPP costing & margin formula
@@ -62,7 +62,7 @@
 - [ ] `lowStockThreshold` — Final operational threshold (currently demo default `3`)
 
 ### C. Practical Multi-PC Tooling (Optional)
-- [ ] Add **Export / Import Mock Data (JSON)** button inside `Pengaturan Sistem` so test data can move easily between PCs while still offline
+- [x] Add **Export / Import Mock Data (JSON)** button inside `Pengaturan Sistem` so test data can move easily between PCs while still offline
 
 ### D. Backend / Database Integration (`CP-04` — `LOCKED / NOT AUTHORIZED`)
 - [ ] Connect `01_schema.sql`–`05_verification_tests.sql` and `webhook-payment-ingress.ts` to **Supabase Cloud Free Tier** (requires explicit Owner go & `CP-04` unlock)
